@@ -1,6 +1,10 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+//Admin và user và login
+use App\Http\Controllers\LoginController;
+use App\Http\Controllers\AdminController;
+use App\Http\Controllers\UserController;
 
 /*
 |--------------------------------------------------------------------------
@@ -18,13 +22,14 @@ Route::get('/', function () {
 });
 
 
-
-
+//Phần này bên trang chủ dùng để lien kết đến các trang khác
 
 Route::get('/dangnhap', function () {
     return view('dangnhap');
 });
-
+Route::get('/dangky', function () {
+    return view('dangky');
+});
 Route::get('/giohang', function () {
     return view('giohang');
 });
@@ -36,8 +41,33 @@ Route::get('/lichsu', function () {
 Route::get('/quangcao', function () {
     return view('quangcao');
 });
-// route đơn giản
-Route::get('/thanhtoan', [PageController::class, 'thanhtoan'])->name('thanhtoan');
 
-// route cho trang sản phẩm
-Route::get('/sanpham', [PageController::class, 'sanpham'])->name('sanpham');
+//Gọi admin
+Route::get('/admin', function () {
+    return view('admin'); // gọi tới resources/views/admin.blade.php
+});
+
+
+
+
+//backend
+// Route::get('/', function () {
+//     return view('welcome');
+// });
+
+
+//phần này bên trang thanh toán
+Route::get('/thanhtoan', function () {
+    return view('thanhtoan'); // resources/views/thanhtoan.blade.php
+});
+
+// Route::get('/', function () {
+//     return view('welcome'); // trang chủ
+// })->name('home');
+
+
+
+// Phần này bên thanh toán trả về đăng nhập
+Route::get('/', function () {
+    return view('welcome');
+});

@@ -4,14 +4,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="{{ asset('css/quangcao.css') }}">
+    <link rel="stylesheet" href="{{ asset('resources/css/quangcao.css') }}">
     <title>Vận Chuyển & Đánh Giá</title>
 </head>
 
 <body>
-    <header>
+    <header class="header">
         <h1>Chính Sách Vận Chuyển & Đánh Giá Khách Hàng</h1>
+        <a href="{{url('/')}}" class="home-link">Về Trang Chủ</a>
     </header>
+
+
 
     <section>
         <h2>📦 Thông Tin Vận Chuyển</h2>
@@ -49,7 +52,7 @@
     </footer>
 
     <!-- ----- js ---- -->
-    <script src="./quangcao.js"></script>
+    <script src="{{ asset('resources/js/quangcao.js') }}"></script>
 
 </body>
 

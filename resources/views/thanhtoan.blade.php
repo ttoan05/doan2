@@ -1,12 +1,10 @@
-@execends('thanhtoan')
-@sections('thanhtoan')
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="{{ asset('resources/css/thanhtoan.css') }}">
+    <link rel="stylesheet" href="{{ asset('resources/css/thanh.css') }}">
 
     <title>Document</title>
 </head>
@@ -17,7 +15,7 @@
         <div class="header-nav">
             <div> Thanh toán đơn hàng</div>
             <div>
-                <a href="{{ url('/trangchu') }}">Trang chủ</a>
+                <a href="{{url('/')}}">Trang Chủ</a>
                 <a href="{{ url('/giohang') }}">Giỏ hàng</a>
             </div>
         </div>
@@ -64,7 +62,7 @@
             <h3>✅ Đơn hàng của bạn đã được ghi nhận!</h3>
             <p>Cảm ơn bạn đã mua sắm tại cửa hàng. Chúng tôi sẽ liên hệ với bạn sớm nhất.</p>
             <div>
-                <a href="{{ url('/trangchu') }}">← Quay lại trang chủ</a>
+                <a href="{{ url('/') }}">← Quay lại trang chủ</a>
                 <a href="{{ url('/giohang') }}">Xem giỏ hàng</a>
             </div>
         </div>
@@ -74,9 +72,13 @@
 
 
     <!-- ---- js ---- -->
-    <script src="{{asset('public/frontend/js/thanhtoan.js')}}"></script>
+
+    <script>
+    const checkoutUrl = "{{ url('/thanhtoan') }}";
+    </script>
+    <script src="{{ asset('resources/js/thanhtoan.js') }}"></script>
+
 
 </body>
 
 </html>
-@endsection

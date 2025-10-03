@@ -4,13 +4,16 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="./lichsu.css" />
+    <link rel="stylesheet" href="{{ asset('resources/css/lichsu.css') }}" />
     <title>Lịch sử mua hàng</title>
 </head>
 
 <body>
-    <h2>Lịch Sử Mua Hàng</h2>
-    <a href="../Trangchu/trangchu.html">Trang Chủ</a>
+
+    <div class="header">
+        <h2>Lịch Sử Mua Hàng</h2>
+        <a href="{{ url('/') }}">Trang Chủ</a>
+    </div>
     <table id="historyTable">
         <thead>
             <tr>

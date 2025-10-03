@@ -63,6 +63,7 @@ textarea {
     border: 1px solid #ccc;
     border-radius: 4px;
 }
+
 button {
     margin-top: 20px;
     padding: 15px 30px;
@@ -74,6 +75,11 @@ button {
     font-size: 16px;
     width: 100%;
 }
+
+.btn-buy:hover {
+    background: #0056b3;
+}
+
 button:hover {
     background: #1565c0;
 }
