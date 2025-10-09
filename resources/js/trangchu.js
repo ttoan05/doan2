@@ -56,57 +56,73 @@ function showNextAd() {
 setInterval(showNextAd, 4000); // đổi slide mỗi 4 giây
 
 // ================== GIỎ HÀNG ==================
-function updateCartCount() {
-    let cart = JSON.parse(localStorage.getItem("cart")) || [];
-    let total = 0;
-    cart.forEach((item) => (total += item.quantity));
-    document.getElementById("cartCount").textContent = total;
-}
-
-function addToCart(productName, price) {
-    let cart = JSON.parse(localStorage.getItem("cart")) || [];
-
-    let existing = cart.find((item) => item.name === productName);
-    if (existing) {
-        existing.quantity += 1;
-    } else {
-        cart.push({ name: productName, price: price, quantity: 1 });
-    }
-
-    localStorage.setItem("cart", JSON.stringify(cart));
-
-    // cập nhật số hiển thị
-    updateCartCount();
-
-    alert(`Đã thêm "${productName}" vào giỏ hàng!`);
-}
-
-document.addEventListener("DOMContentLoaded", updateCartCount);
-
-// ================== TÌM KIẾM & LỌC ==================
-function filterProducts(category) {
+function filterProducts(type) {
     const products = document.querySelectorAll(".product-card");
+
     products.forEach((product) => {
-        product.style.display =
-            category === "all" ||
-            product.getAttribute("data-category") === category
-                ? "block"
-                : "none";
+        const category = product.getAttribute("data-category");
+        const subcategory = product.getAttribute("data-subcategory");
+
+        // Nếu chọn "all" → hiện hết
+        if (type === "all") {
+            product.style.display = "block";
+            return;
+        }
+
+        // Nếu type khớp category chính
+        if (category === type) {
+            product.style.display = "block";
+            return;
+        }
+
+        // Nếu type khớp subcategory
+        if (subcategory === type) {
+            product.style.display = "block";
+            return;
+        }
+
+        // Còn lại thì ẩn
+        product.style.display = "none";
     });
+
+    // Tự scroll đến sản phẩm đầu tiên trong nhóm được chọn
+    let target = document.querySelector(
+        `[data-category="${type}"], [data-subcategory="${type}"]`
+    );
+    if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
 }
 
+// 🔍 Hàm tìm kiếm gần đúng theo tên sản phẩm
 function searchProducts() {
-    const searchTerm = document
+    const input = document
         .getElementById("searchInput")
-        .value.toLowerCase();
+        .value.toLowerCase()
+        .trim();
     const products = document.querySelectorAll(".product-card");
 
     products.forEach((product) => {
         const productName = product
             .querySelector("h3")
             .textContent.toLowerCase();
-        product.style.display = productName.includes(searchTerm)
-            ? "block"
-            : "none";
+
+        if (input === "") {
+            product.style.display = "block";
+            return;
+        }
+
+        if (productName.includes(input)) {
+            product.style.display = "block";
+        } else {
+            product.style.display = "none";
+        }
     });
+
+    const firstMatch = Array.from(products).find(
+        (p) => p.style.display === "block"
+    );
+    if (firstMatch) {
+        firstMatch.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
 }

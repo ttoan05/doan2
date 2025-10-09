@@ -71,3 +71,21 @@ Route::get('/thanhtoan', function () {
 Route::get('/', function () {
     return view('welcome');
 });
+
+
+
+//Phần đăng nhập đăng xuất
+
+// Trang chủ
+Route::get('/webbanquanao', function () {
+    return view('welcome'); // file trangchu.blade.php
+});
+
+// Xử lý đăng nhập
+Route::post('/dangnhap', [LoginController::class, 'login']);
+
+// Xử lý đăng xuất
+Route::get('/dangxuat', function () {
+    session()->forget('user'); // Xóa session đăng nhập
+    return redirect('/dangnhap'); // Quay lại trang đăng nhập
+});

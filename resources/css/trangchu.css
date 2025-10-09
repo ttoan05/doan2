@@ -1,68 +1,83 @@
+/* -------------------- BODY & FONT -------------------- */
 body {
     margin: 0;
-    font-family: Arial, sans-serif;
-    background: #deeef3;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f5f5f5;
 }
+
+/* -------------------- HEADER -------------------- */
 header {
     position: fixed;
     width: 98%;
     background-color: #8dabe7;
-    color: rgb(245, 246, 248);
-    padding: 20px 20px;
+    color: #f5f6f8;
+    padding: 20px;
     display: flex;
     justify-content: space-between;
     align-items: center;
 }
+
 .logo {
     font-size: 20px;
     font-weight: bold;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 200px;
 }
+
 nav {
     display: flex;
     align-items: center;
 }
+
 nav input {
     padding: 5px;
     border-radius: 4px;
     border: none;
 }
-.product-card nav button {
-    padding: 6px 10px;
-    margin-left: 5px;
-    cursor: pointer;
-}
+
 nav a {
-    color: rgb(254, 255, 255);
+    color: #fff;
     margin-left: 15px;
     text-decoration: none;
+    transition: all 0.3s ease;
 }
+
 nav a:hover {
     text-decoration: underline;
 }
+
+/* -------------------- CATEGORY BUTTON -------------------- */
 .category {
     background: #f3f7f3;
     padding: 10px;
     text-align: center;
 }
+
 .category button {
     margin: 0 10px;
     padding: 8px 16px;
-    background: rgb(241, 236, 236);
+    background: #f1ecec;
     border: 1px solid #f4f5f8;
     cursor: pointer;
     border-radius: 5px;
 }
+
 .category button:hover {
     background: #ecf1ec;
 }
+
+/* -------------------- PRODUCT LIST -------------------- */
 .product-list {
     display: flex;
     flex-wrap: wrap;
-    justify-content: right;
+    justify-content: center;
     padding: 20px;
 }
+
 .product-card {
-    background: rgb(237, 239, 242);
+    background: #edeff2;
     margin: 10px;
     padding: 15px;
     width: 200px;
@@ -71,52 +86,69 @@ nav a:hover {
     border-radius: 5px;
     box-shadow: 0 2px 4px rgba(207, 195, 195, 0.1);
 }
+
 .product-card img {
-    width: 100%; /* phủ toàn bộ chiều ngang khung chứa */
-    height: 250px; /* tất cả ảnh cao bằng nhau */
-    object-fit: cover; /* ảnh lấp đầy khung, có thể bị cắt 1 chút nhưng không méo */
-    border-radius: 4px; /* bo tròn góc */
-    display: block; /* bỏ khoảng trống dưới ảnh */
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 4px;
+    display: block;
 }
+
 .product-card h3 {
     font-size: 16px;
     margin: 10px 0 5px;
 }
+
 .product-card p {
-    color: #000000;
+    color: #000;
     font-weight: bold;
 }
+
 .product-card button {
     margin: 5px 3px;
     padding: 6px 10px;
     background: #cad1f4;
-    color: rgb(59, 57, 57);
+    color: #3b3939;
     border: none;
     border-radius: 4px;
     cursor: pointer;
 }
+
 .product-card button:hover {
     background: #eef0f3;
 }
-.app-container {
-    text-align: center;
-    padding: 50px;
-    background: #ffffff;
-    font-size: 15px;
+
+/* -------------------- SECTION TITLES -------------------- */
+.section h2,
+.product-list h2 {
+    font-size: 22px;
+    font-weight: 600;
+    margin: 20px 0 15px 20px;
+    color: #333;
+    border-left: 4px solid #007bff;
+    padding-left: 10px;
+    line-height: 1.4;
+    white-space: nowrap;
+    flex-basis: 100%;
 }
+
+/* -------------------- FOOTER -------------------- */
 footer {
     text-align: center;
     padding: 10px;
     background: #ddd;
     font-size: 14px;
 }
+
+/* -------------------- ADS -------------------- */
 .quangcao-ben-trai {
     position: fixed;
     top: 100px;
     left: 0;
     width: 200px;
     z-index: 999;
-    background-color: #ffffff;
+    background-color: #fff;
     border: 1px solid #ccc;
     box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.1);
     padding: 5px;
@@ -131,16 +163,16 @@ footer {
 
 .ad-slide {
     display: none;
-    /* animation: fade 1s ease-in-out; */
 }
+
 .ad-slide.active {
     display: block;
 }
+
 .ad-slider {
     width: 100%;
     max-width: 100%;
-    height: auto;
-    aspect-ratio: 16/6; /* tạo tỷ lệ khung hình đẹp cho banner */
+    aspect-ratio: 16/6;
     overflow: hidden;
     margin: 0 auto;
     position: relative;
@@ -150,30 +182,11 @@ footer {
 .ad-slide img {
     width: 100%;
     height: 700px;
-    object-fit: contain; /* hình ảnh bao phủ đầy khung, không méo */
+    object-fit: contain;
     display: block;
 }
 
-@keyframes fade {
-    from {
-        opacity: 0.3;
-    }
-    to {
-        opacity: 1;
-    }
-}
-/* ------------------------- */
-
-.logo {
-    font-size: 20px;
-    font-weight: bold;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    max-width: 200px;
-}
-
-/* Biểu tượng chat cố định */
+/* -------------------- CHAT SUPPORT -------------------- */
 .support-icon {
     position: fixed;
     bottom: 20px;
@@ -193,7 +206,6 @@ footer {
     transform: scale(1.1);
 }
 
-/* Hộp hỗ trợ cố định */
 .support-box {
     position: fixed;
     bottom: 80px;
@@ -259,4 +271,190 @@ footer {
 .message.user {
     text-align: right;
     color: #333;
+}
+
+/* -------------------- CATEGORY LIST -------------------- */
+.category-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    justify-content: center;
+    padding: 15px 0;
+}
+
+.category-card {
+    flex: 0 0 200px;
+    background: #fff;
+    border-radius: 12px;
+    text-align: center;
+    cursor: pointer;
+    padding: 12px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.category-card:hover {
+    transform: scale(1.07);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+}
+
+.category-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.category-list a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* -------------------- NAVBAR DROPDOWN -------------------- */
+.navbar {
+    background: linear-gradient(135deg, #26a69a 0%, #1e8c82 100%);
+    padding: 0;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.nav-container {
+    max-width: 700px;
+    width: 50%;
+    display: flex;
+    align-items: center;
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    width: 100%;
+}
+
+.nav-item {
+    position: relative;
+    flex: 1;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 10px;
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+.dropdown-icon {
+    margin-left: 8px;
+    font-size: 12px;
+    transition: transform 0.3s ease;
+}
+
+.nav-item:hover .dropdown-icon {
+    transform: rotate(180deg);
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: white;
+    min-width: 220px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+    border-radius: 0 0 8px 8px;
+    animation: fadeIn 0.3s ease;
+}
+
+.nav-item:hover .dropdown-content {
+    display: block;
+}
+
+.dropdown-item {
+    color: #333;
+    padding: 12px 20px;
+    text-decoration: none;
+    display: block;
+    transition: all 0.3s ease;
+    border-left: 3px solid transparent;
+}
+
+.dropdown-item:hover {
+    background-color: #f0f9f8;
+    border-left-color: #26a69a;
+    padding-left: 25px;
+}
+
+/* -------------------- INFO & FILTER -------------------- */
+.info-section {
+    background-color: #f5f5f5;
+    padding: 15px;
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    border-bottom: 1px solid #ddd;
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.info-label {
+    font-size: 14px;
+    color: #333;
+    font-weight: 600;
+}
+
+.info-value {
+    font-size: 13px;
+    color: #666;
+}
+
+.filter-section {
+    background-color: white;
+    padding: 15px;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    border-bottom: 2px solid #26a69a;
+}
+
+.filter-item {
+    color: #333;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.filter-item:hover {
+    color: #26a69a;
+}
+
+/* -------------------- ANIMATION -------------------- */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }

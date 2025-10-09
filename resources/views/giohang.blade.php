@@ -14,7 +14,7 @@
             <div>🛒 Giỏ hàng của bạn</div>
             <div>
                 <a href="/webbanquanao">Trang chủ</a>
-                <a href="{{ url('/dangnhap') }}">Đăng nhập</a>
+                <a href="{{ url('/dangxuat') }}">Đăng xuất</a>
             </div>
         </div>
     </header>
