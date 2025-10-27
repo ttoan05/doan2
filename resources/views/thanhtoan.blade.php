@@ -1,25 +1,35 @@
+{{-- resources/views/thanhtoan.blade.php --}}
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <script>
+        var isLoggedIn = {{ session()->has('user') ? 'true' : 'false' }};
+    </script>
     <link rel="stylesheet" href="{{ asset('resources/css/thanh.css') }}">
 
     <title>Document</title>
 </head>
 
 <body>
-
-    <header>
-        <div class="header-nav">
-            <div> Thanh toán đơn hàng</div>
-            <div>
-                <a href="{{url('/')}}">Trang Chủ</a>
-                <a href="{{ url('/giohang') }}">Giỏ hàng</a>
+    <header class="page-header">
+        <div class="header-content">
+            <h1>Giỏ hàng của bạn</h1>
+            <div class="nav-buttons">
+                <a href="{{ url('/') }}">Trang chủ</a>
+                @if(session()->has('user'))
+                    <a href="{{ url('/dangxuat') }}">Đăng xuất</a>
+                @else
+                    <a href="{{ url('/dangnhap') }}">Đăng nhập</a>
+                @endif
             </div>
         </div>
     </header>
+
+
     <div class="checkout-container">
         <div class="order-summary">
             <h3>Tóm tắt đơn hàng</h3>
@@ -30,8 +40,8 @@
         <form id="checkoutForm">
             <div class="form-section">
                 <h3>Thông tin giao hàng</h3>
-                <label for="fullName">Họ tên người nhận:</label>
-                <input type="text" id="fullName" required>
+                <label for="buyerName" >Họ tên người nhận:</label>
+                <input type="text" id="buyerName" placeholder="Nhập tên người mua" required>
 
                 <label for="phone">Số điện thoại:</label>
                 <input type="tel" id="phone" required>
@@ -68,17 +78,15 @@
         </div>
     </div>
 
-    <footer>© 2025 Bán hàng trên ứng dụng - CNTT</footer>
-
+    <footer>© 2025 Bán hàng trên ứng dụng</footer>
 
     <!-- ---- js ---- -->
 
+
     <script>
-    const checkoutUrl = "{{ url('/thanhtoan') }}";
+    const THANH_TOAN_URL = "{{ url('/thanhtoan') }}";
     </script>
     <script src="{{ asset('resources/js/thanhtoan.js') }}"></script>
-
-
 </body>
 
 </html>

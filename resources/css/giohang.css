@@ -1,39 +1,67 @@
+/* ---- Tổng thể ---- */
 body {
-    font-family: Arial;
+    font-family: Arial, sans-serif;
     margin: 0;
-    background: #f9f9f9;
+    background: #f5f6f7;
+    padding-bottom: 60px; /* tạo khoảng trống cho footer */
 }
-header,
-footer {
+
+/* ---- Thanh tiêu đề (giống ảnh Lịch sử mua hàng) ---- */
+.cart-header {
     background-color: #1976d2;
     color: white;
-    padding: 10px 20px;
     text-align: center;
+    padding: 20px 0;
+    position: relative;
+    border-bottom-left-radius: 6px;
+    border-bottom-right-radius: 6px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
 }
-.header-nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+
+.cart-header h2 {
+    font-size: 24px;
+    font-weight: bold;
+    margin: 0;
 }
-.header-nav a {
-    color: white;
+
+.cart-header-buttons {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.cart-header-buttons a {
+    background-color: white;
+    color: #1976d2;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    margin-left: 10px;
+    font-weight: 500;
     text-decoration: none;
-    margin-left: 15px;
+    transition: background-color 0.3s;
 }
-.header-nav a:hover {
-    text-decoration: underline;
+
+.cart-header-buttons a:hover {
+    background-color: #e3f2fd;
 }
+
+/* ---- Nội dung giỏ hàng ---- */
 h2 {
     text-align: center;
     margin-top: 20px;
 }
+
 .cart-container {
     max-width: 800px;
-    margin: auto;
+    margin: 20px auto;
     background: white;
     padding: 20px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
+
 .cart-item {
     display: flex;
     justify-content: space-between;
@@ -41,33 +69,41 @@ h2 {
     border-bottom: 1px solid #ddd;
     padding: 15px 0;
 }
+
 .cart-item img {
     width: 80px;
     height: 80px;
     object-fit: cover;
     border-radius: 4px;
 }
+
 .cart-info {
     flex-grow: 1;
     padding-left: 20px;
 }
+
 .cart-info h4 {
     margin: 0 0 5px 0;
 }
+
 .cart-info p {
     margin: 5px 0;
     color: #666;
 }
+
 .price {
     color: #1976d2;
     font-weight: bold;
 }
+
+/* ---- Điều chỉnh số lượng ---- */
 .quantity-controls {
     display: flex;
     align-items: center;
     gap: 10px;
     margin: 10px 0;
 }
+
 .quantity-controls button {
     width: 30px;
     height: 30px;
@@ -76,9 +112,12 @@ h2 {
     cursor: pointer;
     border-radius: 4px;
 }
+
 .quantity-controls button:hover {
     background: #f0f0f0;
 }
+
+/* ---- Nút xoá sản phẩm ---- */
 .remove-btn {
     background: #f44336;
     color: white;
@@ -87,15 +126,20 @@ h2 {
     border-radius: 4px;
     cursor: pointer;
 }
+
 .remove-btn:hover {
     background: #d32f2f;
 }
+
+/* ---- Tổng tiền ---- */
 .cart-total {
     text-align: right;
     font-weight: bold;
     margin-top: 20px;
     font-size: 18px;
 }
+
+/* ---- Nút thanh toán ---- */
 .checkout-btn {
     display: block;
     margin: 20px auto;
@@ -108,24 +152,31 @@ h2 {
     text-decoration: none;
     font-size: 16px;
 }
+
 .checkout-btn:hover {
     background: #1565c0;
 }
+
+/* ---- Khi giỏ hàng trống ---- */
 .empty-cart {
     text-align: center;
     padding: 40px;
     color: #666;
 }
+
 .empty-cart a {
     color: #1976d2;
     text-decoration: none;
 }
+
 .empty-cart a:hover {
     text-decoration: underline;
 }
+
+/* ---- Thông báo thành công ---- */
 .success-message {
-    background-color: #e8f5e9; /* xanh lá nhạt */
-    border: 1px solid #c8e6c9; /* viền xanh lá nhạt hơn */
+    background-color: #e8f5e9;
+    border: 1px solid #c8e6c9;
     padding: 20px;
     border-radius: 8px;
     margin: 20px auto;
@@ -135,7 +186,7 @@ h2 {
 }
 
 .success-message h3 {
-    color: #2e7d32; /* xanh lá đậm */
+    color: #2e7d32;
     font-weight: bold;
     display: flex;
     align-items: center;
@@ -150,7 +201,7 @@ h2 {
 }
 
 .success-message a {
-    color: #1976d2; /* xanh dương */
+    color: #1976d2;
     text-decoration: none;
     margin: 0 10px;
     font-weight: 500;
@@ -158,4 +209,18 @@ h2 {
 
 .success-message a:hover {
     text-decoration: underline;
+}
+
+/* ---- Footer ---- */
+footer {
+    background-color: #1976d2;
+    color: white;
+    padding: 10px 0;
+    text-align: center;
+    position: fixed; /* Cố định vị trí */
+    bottom: 0; /* Dính sát đáy */
+    left: 0;
+    width: 100%; /* Chiều ngang full trang */
+    font-size: 14px;
+    z-index: 100;
 }

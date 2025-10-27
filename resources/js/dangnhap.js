@@ -33,5 +33,19 @@ function handleLogin(event) {
     }
 }
 
-// Gắn sự kiện cho form
-document.getElementById("loginForm").addEventListener("submit", handleLogin);
+// Hiệu ứng ẩn thông báo sai tk mk sau 3 giây
+
+setTimeout(() => {
+    document.querySelectorAll(".alert").forEach((el) => {
+        el.style.transition = "opacity 0.5s";
+        el.style.opacity = "0";
+        setTimeout(() => el.remove(), 500);
+    });
+}, 3000);
+localStorage.setItem(
+    "currentUser",
+    JSON.stringify({
+        email: "user1@gmail.com",
+        name: "Người dùng 1",
+    })
+);

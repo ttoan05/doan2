@@ -1,8 +1,11 @@
+/* ===== Layout chung ===== */
 body {
     font-family: Arial;
     margin: 0;
     background: #f9f9f9;
 }
+
+/* ===== Header & Footer ===== */
 header,
 footer {
     background-color: #1976d2;
@@ -10,49 +13,102 @@ footer {
     padding: 10px 20px;
     text-align: center;
 }
-.header-nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-.header-nav a {
+
+/* ===== HEADER THANH TIÊU ĐỀ ===== */
+.page-header {
+    background-color: #1976d2; /* Màu xanh chính */
     color: white;
+    padding: 25px 0;
+    position: relative;
+    border-bottom-left-radius: 6px;
+    border-bottom-right-radius: 6px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* ===== BỐ CỤC LINH HOẠT ===== */
+.header-content {
+    display: flex;
+    justify-content: center; /* Tiêu đề ở giữa */
+    align-items: center;
+    position: relative;
+}
+
+/* ===== TIÊU ĐỀ GIỮA ===== */
+.header-content h1 {
+    font-size: 26px;
+    font-weight: bold;
+    margin: 0;
+    color: white;
+}
+
+/* ===== NÚT GÓC PHẢI ===== */
+.nav-buttons {
+    position: absolute;
+    right: 30px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    gap: 10px;
+}
+
+.nav-buttons a {
+    background-color: #fff;
+    color: #1976d2;
+    padding: 8px 16px;
+    border-radius: 6px;
     text-decoration: none;
-    margin-left: 15px;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
 }
-.header-nav a:hover {
-    text-decoration: underline;
+
+.nav-buttons a:hover {
+    background-color: #e3f2fd;
+    color: #0d47a1;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
 }
+
+/* ===== Trang Giỏ Hàng / Thanh toán ===== */
 .checkout-container {
     max-width: 600px;
-    margin: auto;
+    margin: 30px auto;
     background: white;
     padding: 30px;
-    margin-top: 30px;
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
 }
+
+/* ===== Tóm tắt đơn hàng ===== */
 .order-summary {
     background: #f5f5f5;
     padding: 20px;
     margin-bottom: 20px;
     border-radius: 8px;
 }
+
 .order-item {
     display: flex;
     justify-content: space-between;
     padding: 10px 0;
     border-bottom: 1px solid #ddd;
 }
+
 .order-item:last-child {
     border-bottom: none;
     font-weight: bold;
     color: #1976d2;
 }
+
+/* ===== Biểu mẫu (form) ===== */
 label {
     display: block;
     margin-top: 15px;
     font-weight: bold;
 }
+
 input,
 select,
 textarea {
@@ -64,6 +120,7 @@ textarea {
     border-radius: 4px;
 }
 
+/* ===== Nút bấm ===== */
 button {
     margin-top: 20px;
     padding: 15px 30px;
@@ -76,13 +133,15 @@ button {
     width: 100%;
 }
 
+button:hover {
+    background: #1565c0;
+}
+
 .btn-buy:hover {
     background: #0056b3;
 }
 
-button:hover {
-    background: #1565c0;
-}
+/* ===== Thông báo thành công ===== */
 .success-message {
     text-align: center;
     color: green;
@@ -92,17 +151,22 @@ button:hover {
     background: #e8f5e8;
     border-radius: 8px;
 }
+
 .success-message a {
     color: #1976d2;
     text-decoration: none;
     margin: 0 10px;
 }
+
 .success-message a:hover {
     text-decoration: underline;
 }
+
+/* ===== Section nhỏ trong form ===== */
 .form-section {
     margin-bottom: 30px;
 }
+
 .form-section h3 {
     color: #1976d2;
     border-bottom: 2px solid #1976d2;

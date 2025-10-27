@@ -1,21 +1,28 @@
+{{-- resources/views/giohang.blade.php --}}
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <script>
+        var isLoggedIn = {{ session()->has('user') ? 'true' : 'false' }};
+    </script>
     <link rel="stylesheet" href="{{ asset('resources/css/giohang.css') }}">
     <title>Giỏ Hàng</title>
 </head>
 
 <body>
-    <header>
-        <div class="header-nav">
-            <div>🛒 Giỏ hàng của bạn</div>
-            <div>
-                <a href="/webbanquanao">Trang chủ</a>
+    <header class="cart-header">
+        <h2>Giỏ hàng của bạn</h2>
+        <div class="cart-header-buttons">
+            <a href="{{ url('/') }}">Trang chủ</a>
+            @if(session()->has('user'))
                 <a href="{{ url('/dangxuat') }}">Đăng xuất</a>
-            </div>
+            @else
+                <a href="{{ url('/dangnhap') }}">Đăng nhập</a>
+            @endif
         </div>
     </header>
 
@@ -36,8 +43,6 @@
         </div>
 
         <a href="{{ url('/thanhtoan') }}" class="checkout-btn" id="checkoutBtn">Thanh toán</a>
-
-
     </div>
 
     <div class="success-message" id="successMsg" style="display:none;">
@@ -48,15 +53,10 @@
             <a href="{{ url('/giohang') }}">Xem giỏ hàng</a>
         </div>
     </div>
-    </div>
 
+    <footer>© 2025 Bán hàng trên ứng dụng</footer>
 
-
-
-
-    <footer>© 2025 Bán hàng trên ứng dụng - Nhóm 3</footer>
-
-    <!-- --- js --- -->
+   
     <script src="{{ asset('resources/js/giohang.js') }}"></script>
 </body>
 

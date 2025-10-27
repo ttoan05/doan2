@@ -84,3 +84,29 @@ body {
     margin-top: 15px;
     font-size: 14px;
 }
+
+/* Hiệu ứng sai tk mk */
+
+.alert {
+    background-color: #f8d7da; /* đỏ nhạt */
+    color: #721c24; /* chữ đỏ sẫm */
+    border: 1px solid #f5c6cb;
+    padding: 10px 15px;
+    border-radius: 8px;
+    text-align: center;
+    margin-top: 10px;
+    transition: opacity 0.5s ease;
+}
+
+.hidden {
+    display: none;
+}
+
+.alert.show {
+    display: block;
+    opacity: 1;
+}
+
+.alert.fade {
+    opacity: 0;
+}

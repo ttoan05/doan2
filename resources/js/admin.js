@@ -1,59 +1,58 @@
 document.addEventListener("DOMContentLoaded", () => {
-    const productForm = document.getElementById("productForm");
-    const tableBody = document.querySelector("#adminProductTable tbody");
+    const form = document.getElementById("productForm");
+    const btn = document.getElementById("submitBtn");
+    const hiddenId = document.getElementById("productId");
 
-    let products = JSON.parse(localStorage.getItem("products")) || [];
+    // 🟢 Chế độ sửa sản phẩm
+    window.editProduct = function (
+        id,
+        tensanpham,
+        gia,
+        hinhanh,
+        danhmuc,
+        phanloai
+    ) {
+        hiddenId.value = id;
+        document.getElementById("tensanpham").value = tensanpham;
+        document.getElementById("gia").value = gia;
+        document.getElementById("hinhanh").value = hinhanh;
+        document.getElementById("danhmuc").value = danhmuc;
+        document.getElementById("phanloai").value = phanloai;
 
-    // Hàm render sản phẩm ra bảng
-    function renderProducts() {
-        tableBody.innerHTML = "";
-        products.forEach((p, index) => {
-            tableBody.innerHTML += `
-                <tr>
-                    <td><img src="${p.image}" width="60"></td>
-                    <td>${p.name}</td>
-                    <td>${p.price.toLocaleString()} VNĐ</td>
-                    <td>${p.category}</td>
-                    <td>
-                        <button onclick="editProduct(${index})">✏️ Sửa</button>
-                        <button onclick="deleteProduct(${index})">🗑 Xóa</button>
-                    </td>
-                </tr>
-            `;
-        });
+        btn.textContent = "Cập nhật sản phẩm";
+        btn.style.backgroundColor = "#f6ad55";
+        btn.style.color = "#000";
+
+        // Cập nhật action sang route PUT
+        form.action = `${BASE_URL}/admin/sanpham/${id}`;
+        form.method = "POST";
+
+        // Xóa input _method cũ
+        const oldMethod = document.getElementById("methodInput");
+        if (oldMethod) oldMethod.remove();
+
+        // Tạo input PUT
+        const methodInput = document.createElement("input");
+        methodInput.type = "hidden";
+        methodInput.name = "_method";
+        methodInput.value = "PUT";
+        methodInput.id = "methodInput";
+        form.appendChild(methodInput);
+    };
+
+    // 🟢 Reset form về chế độ thêm
+    function resetFormState() {
+        form.action = `${BASE_URL}/admin/sanpham/store`;
+        form.method = "POST";
+        hiddenId.value = "";
+        btn.textContent = "Thêm sản phẩm";
+        btn.style.backgroundColor = "#48bb78";
+        btn.style.color = "#fff";
+
+        const methodInput = document.getElementById("methodInput");
+        if (methodInput) methodInput.remove();
     }
 
-    // Thêm sản phẩm
-    productForm.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const newProduct = {
-            name: document.getElementById("name").value,
-            price: parseFloat(document.getElementById("price").value),
-            category: document.getElementById("category").value,
-            image: document.getElementById("image").value,
-        };
-        products.push(newProduct);
-        localStorage.setItem("products", JSON.stringify(products));
-        renderProducts();
-        productForm.reset();
-    });
-
-    // Xóa sản phẩm
-    window.deleteProduct = (index) => {
-        products.splice(index, 1);
-        localStorage.setItem("products", JSON.stringify(products));
-        renderProducts();
-    };
-
-    // Sửa sản phẩm
-    window.editProduct = (index) => {
-        const p = products[index];
-        document.getElementById("name").value = p.name;
-        document.getElementById("price").value = p.price;
-        document.getElementById("category").value = p.category;
-        document.getElementById("image").value = p.image;
-        deleteProduct(index); // Xóa trước, lưu lại khi nhấn Thêm
-    };
-
-    renderProducts();
+    form.addEventListener("reset", resetFormState);
+    resetFormState();
 });

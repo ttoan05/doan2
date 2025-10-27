@@ -1,43 +1,286 @@
-body {
-    font-family: Arial, sans-serif;
+/* ===== Reset ===== */
+* {
     margin: 0;
-    background: #f4f4f9;
-    color: #333;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
 }
-.admin-header {
-    background: #333;
+
+body {
+    background-color: #f4f6f9;
+    color: #333;
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ===== Sidebar ===== */
+.sidebar {
+    width: 230px;
+    background-color: #0b132b;
     color: #fff;
-    padding: 15px;
+    height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+    padding: 20px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.sidebar h2 {
+    margin-bottom: 30px;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.sidebar .menu-title {
+    color: #bbb;
+    font-weight: 600;
+    font-size: 15px;
+    margin-bottom: 10px;
+    pointer-events: none;
+    cursor: default;
+}
+
+.sidebar a {
+    width: 90%;
+    padding: 12px 15px;
+    margin: 5px 0;
+    border-radius: 8px;
+    color: #ddd;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: 0.3s;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background-color: #1d2d50;
+    color: #fff;
+}
+
+.sidebar a i {
+    font-size: 18px;
+}
+
+/* ===== Main content ===== */
+main {
+    flex: 1;
+    margin-left: 230px;
+    padding: 25px;
+    background-color: #f4f6f9;
+}
+
+header {
+    background-color: #2c3e50;
+    color: #fff;
+    padding: 15px 25px;
     display: flex;
     justify-content: space-between;
+    align-items: center;
+    border-radius: 8px;
+    margin-bottom: 20px;
 }
-.admin-header nav a {
-    color: #fff;
-    margin-left: 15px;
+
+header h1 {
+    font-size: 1.4rem;
+}
+
+header div a {
+    background-color: #3498db;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 6px;
     text-decoration: none;
+    margin-left: 10px;
+    transition: all 0.3s;
 }
-.admin-container {
+
+header div a:hover {
+    background-color: #1d6fa5;
+}
+
+/* ===== Section ===== */
+section {
+    background-color: #fff;
+    border-radius: 10px;
     padding: 20px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
-.add-product input, .add-product button {
-    margin: 5px;
-    padding: 8px;
+
+section h2 {
+    margin-bottom: 15px;
+    color: #2c3e50;
+    font-size: 1.3rem;
+    border-left: 4px solid #3498db;
+    padding-left: 10px;
 }
+
+/* ===== Form ===== */
+form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+form input {
+    flex: 1 1 250px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    transition: all 0.3s;
+}
+
+form input:focus {
+    border-color: #3498db;
+    box-shadow: 0 0 4px #3498db55;
+    outline: none;
+}
+
+form button {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    color: white;
+    transition: all 0.3s;
+}
+
+form button[type="submit"] {
+    background-color: #27ae60;
+}
+
+form button[type="submit"]:hover {
+    background-color: #1e8449;
+}
+
+form button[type="reset"] {
+    background-color: #e74c3c;
+}
+
+form button[type="reset"]:hover {
+    background-color: #c0392b;
+}
+
+/* ===== Table ===== */
 table {
     width: 100%;
     border-collapse: collapse;
-    margin-top: 15px;
-    background: #fff;
+    margin-top: 10px;
 }
-th, td {
-    border: 1px solid #ddd;
-    padding: 10px;
+
+table th,
+table td {
     text-align: center;
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
 }
-th {
-    background: #333;
-    color: #fff;
+
+table th {
+    background-color: #3498db;
+    color: white;
+    font-weight: 600;
 }
-button {
+
+table tr:hover {
+    background-color: #f2f8ff;
+}
+
+table img {
+    border-radius: 8px;
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+}
+
+/* ===== Buttons trong bảng ===== */
+table button {
+    background-color: #27ae60;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 6px 10px;
     cursor: pointer;
+    transition: 0.3s;
+    margin: 2px;
+}
+
+table button:hover {
+    background-color: #1e8449;
+}
+
+table form button {
+    background-color: #e74c3c;
+}
+
+table form button:hover {
+    background-color: #c0392b;
+}
+
+/* ===== Alert ===== */
+p[style*="green"] {
+    background-color: #e9fbe9;
+    color: #27ae60;
+    padding: 10px 15px;
+    border-radius: 8px;
+    border-left: 5px solid #2ecc71;
+    font-weight: 500;
+    margin-bottom: 15px;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        flex-direction: row;
+        justify-content: space-around;
+    }
+
+    main {
+        margin-left: 0;
+        padding: 15px;
+    }
+
+    form {
+        flex-direction: column;
+    }
+
+    table {
+        font-size: 0.9rem;
+    }
+
+    /* Nút Sửa và Xóa */
+    .edit-btn {
+        background-color: #4caf50; /* Xanh lá cho nút Sửa */
+        color: white;
+        border: none;
+        padding: 8px 12px;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .delete-btn {
+        background-color: #f44336; /* Đỏ cho nút Xóa */
+        color: white;
+        border: none;
+        padding: 8px 12px;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .edit-btn:hover {
+        background-color: #45a049;
+    }
+
+    .delete-btn:hover {
+        background-color: #d32f2f;
+    }
 }

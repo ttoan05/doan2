@@ -1,91 +1,71 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-//Admin và user và login
-use App\Http\Controllers\LoginController;
 use App\Http\Controllers\AdminController;
-use App\Http\Controllers\UserController;
+use App\Http\Controllers\LoginController;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\SanphamController;
+use App\Http\Controllers\OrderController;
+use App\Http\Controllers\MemberController;
+use App\Http\Controllers\CheckoutController;
 
 /*
 |--------------------------------------------------------------------------
-| Web Routes
+| TRANG NGƯỜI DÙNG
 |--------------------------------------------------------------------------
-|
-| Here is where you can register web routes for your application. These
-| routes are loaded by the RouteServiceProvider within a group which
-| contains the "web" middleware group. Now create something great!
-|
 */
 
-Route::get('/', function () {
-    return view('welcome');
-});
-
-
-//Phần này bên trang chủ dùng để lien kết đến các trang khác
-
-Route::get('/dangnhap', function () {
-    return view('dangnhap');
-});
-Route::get('/dangky', function () {
-    return view('dangky');
-});
-Route::get('/giohang', function () {
-    return view('giohang');
-});
-
-Route::get('/lichsu', function () {
-    return view('lichsu');
-});
-
-Route::get('/quangcao', function () {
-    return view('quangcao');
-});
-
-//Gọi admin
-Route::get('/admin', function () {
-    return view('admin'); // gọi tới resources/views/admin.blade.php
-});
-
-
-
-
-//backend
-// Route::get('/', function () {
-//     return view('welcome');
-// });
-
-
-//phần này bên trang thanh toán
-Route::get('/thanhtoan', function () {
-    return view('thanhtoan'); // resources/views/thanhtoan.blade.php
-});
-
-// Route::get('/', function () {
-//     return view('welcome'); // trang chủ
-// })->name('home');
-
-
-
-// Phần này bên thanh toán trả về đăng nhập
-Route::get('/', function () {
-    return view('welcome');
-});
-
-
-
-//Phần đăng nhập đăng xuất
-
 // Trang chủ
-Route::get('/webbanquanao', function () {
-    return view('welcome'); // file trangchu.blade.php
+Route::get('/', [SanphamController::class, 'showAll'])->name('home');
+
+// Trang tĩnh (view trực tiếp)
+Route::view('/giohang', 'giohang')->name('giohang');
+Route::view('/quangcao', 'quangcao')->name('quangcao');
+Route::view('/thanhtoan', 'thanhtoan')->name('thanhtoan');
+Route::view('/lichsu', 'lichsu')->name('lichsu');
+
+// Đăng nhập / đăng ký
+Route::get('/dangnhap', [LoginController::class, 'showLogin'])->name('dangnhap');
+Route::post('/dangnhap', [LoginController::class, 'login'])->name('dangnhap.post');
+Route::get('/dangky', [LoginController::class, 'showRegister'])->name('dangky');
+Route::post('/dangky', [LoginController::class, 'dangKy'])->name('dangky.post');
+Route::get('/dangxuat', [AuthController::class, 'logout'])->name('dangxuat');
+
+/*
+|--------------------------------------------------------------------------
+| KHU VỰC QUẢN TRỊ (CHỈ ADMIN MỚI ĐƯỢC TRUY CẬP)
+|--------------------------------------------------------------------------
+*/
+Route::prefix('admin')->middleware(['admin.auth'])->group(function () {
+    Route::get('/', [AdminController::class, 'admin'])->name('admin');
+    Route::post('/sanpham/store', [AdminController::class, 'store'])->name('admin.sanpham.store');
+    Route::put('/sanpham/{id}', [AdminController::class, 'update'])->name('admin.sanpham.update');
+    Route::delete('/sanpham/{id}', [AdminController::class, 'destroy'])->name('admin.sanpham.destroy');
 });
 
-// Xử lý đăng nhập
-Route::post('/dangnhap', [LoginController::class, 'login']);
+/*
+|--------------------------------------------------------------------------
+| THANH TOÁN & LỊCH SỬ ĐƠN HÀNG
+|--------------------------------------------------------------------------
+*/
+Route::post('/thanhtoan', [OrderController::class, 'store'])->name('thanhtoan.store');
+Route::get('/lichsu', [OrderController::class, 'historyPage'])->name('lichsu');
+Route::get('/api/lichsu', [OrderController::class, 'history'])->name('api.lichsu');
 
-// Xử lý đăng xuất
-Route::get('/dangxuat', function () {
-    session()->forget('user'); // Xóa session đăng nhập
-    return redirect('/dangnhap'); // Quay lại trang đăng nhập
-});
+/*
+|--------------------------------------------------------------------------
+| API & ROUTE PHỤ TRỢ
+|--------------------------------------------------------------------------
+*/
+Route::get('/giohang/count', function () {
+    if (!session()->has('user')) {
+        return response()->json(['count' => 0]);
+    }
+    return response()->json(['count' => 0]); // Placeholder
+})->name('giohang.count');
+
+
+
+Route::get('admin/thanhvien', [MemberController::class, 'index']);
+Route::post('admin/thanhvien/store', [MemberController::class, 'store']);
+Route::delete('admin/thanhvien/{id}', [MemberController::class, 'destroy']);

@@ -4,15 +4,14 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Cửa Hàng Thời Trang</title>
+    <title>Đăng Nhập</title>
 
-    <!-- Swiper CSS CDN -->
+    <!-- Swiper CSS -->
     <link href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css" rel="stylesheet" />
     <link rel="stylesheet" href="{{ asset('resources/css/dangnhap.css') }}" />
 </head>
 
 <body>
-    <!-- Container chính -->
     <div class="login-container">
         <!-- Ảnh nền -->
         <div class="background-image"></div>
@@ -20,12 +19,12 @@
         <div class="container">
             <h2>Đăng Nhập</h2>
 
-            <!-- Form login thật (Laravel xử lý) -->
-            <form action="{{ url('/dangnhap') }}" method="POST">
+            <form action="{{ route('dangnhap.post') }}" method="POST">
                 @csrf
                 <div class="form-group">
                     <label for="email">Tên đăng nhập hoặc Email</label>
-                    <input type="text" id="email" name="email" placeholder="Nhập email..." required />
+                    <input type="text" id="email" name="email" placeholder="Nhập email hoặc tên đăng nhập..."
+                        required />
                 </div>
 
                 <div class="form-group password-container">
@@ -34,16 +33,22 @@
                     <button type="button" id="togglePassword">Hiện</button>
                 </div>
 
-                <div id="error" class="error-message hidden"></div>
+                <!-- Hiển thị thông báo -->
+                @if (session('error'))
+                <div class="alert error-message">
+                    {{ session('error') }}
+                </div>
+                @endif
+
+                @if (session('success'))
+                <div class="alert success-message">
+                    {{ session('success') }}
+                </div>
+                @endif
 
                 <button type="submit" id="loginButton">Đăng Nhập</button>
-            </form>
 
-            <div class="demo-account">
-                <strong>Tài khoản demo:</strong><br />
-                Email: toan@example.com<br />
-                Mật khẩu: 123456
-            </div>
+            </form>
 
             <p class="register-link">
                 Chưa có tài khoản? <a href="{{ url('/dangky') }}">Đăng ký</a>
@@ -51,20 +56,12 @@
         </div>
     </div>
 
-    <!-- Swiper JS CDN -->
+    <!-- Swiper JS -->
     <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
     <script src="{{ asset('resources/js/dangnhap.js') }}"></script>
 
-    <script>
-    // Ẩn/hiện mật khẩu
-    const togglePassword = document.getElementById("togglePassword");
-    const passwordInput = document.getElementById("password");
-    togglePassword.addEventListener("click", () => {
-        const type = passwordInput.getAttribute("type") === "password" ? "text" : "password";
-        passwordInput.setAttribute("type", type);
-        togglePassword.textContent = type === "password" ? "Hiện" : "Ẩn";
-    });
-    </script>
+
+
 </body>
 
 </html>

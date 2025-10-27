@@ -56,42 +56,29 @@ function showNextAd() {
 setInterval(showNextAd, 4000); // đổi slide mỗi 4 giây
 
 // ================== GIỎ HÀNG ==================
-function filterProducts(type) {
+
+function filterProducts(category) {
     const products = document.querySelectorAll(".product-card");
+    const normalizedCategory = category.toLowerCase().trim();
 
     products.forEach((product) => {
-        const category = product.getAttribute("data-category");
-        const subcategory = product.getAttribute("data-subcategory");
+        const productCategory = product
+            .getAttribute("data-category")
+            .toLowerCase();
 
-        // Nếu chọn "all" → hiện hết
-        if (type === "all") {
+        // Trường hợp hiển thị tất cả
+        if (normalizedCategory === "all") {
             product.style.display = "block";
-            return;
         }
-
-        // Nếu type khớp category chính
-        if (category === type) {
+        // Trường hợp chọn "áo" -> hiển thị tất cả sản phẩm có chữ "áo" ở đầu
+        else if (productCategory.startsWith(normalizedCategory)) {
             product.style.display = "block";
-            return;
         }
-
-        // Nếu type khớp subcategory
-        if (subcategory === type) {
-            product.style.display = "block";
-            return;
+        // Các trường hợp không khớp -> ẩn
+        else {
+            product.style.display = "none";
         }
-
-        // Còn lại thì ẩn
-        product.style.display = "none";
     });
-
-    // Tự scroll đến sản phẩm đầu tiên trong nhóm được chọn
-    let target = document.querySelector(
-        `[data-category="${type}"], [data-subcategory="${type}"]`
-    );
-    if (target) {
-        target.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
 }
 
 // 🔍 Hàm tìm kiếm gần đúng theo tên sản phẩm
@@ -126,3 +113,67 @@ function searchProducts() {
         firstMatch.scrollIntoView({ behavior: "smooth", block: "start" });
     }
 }
+
+// ================== TRANG CHỦ (trangchu.js) - CẬP NHẬT CHO LOGIN CHECK ==================
+// (Giữ nguyên các hàm khác như toggleSupportBox, showNextAd, filterProducts, searchProducts)
+// Thay thế phần giỏ hàng bằng localStorage, nhưng check login trước khi add/buy
+
+// --- Thêm sản phẩm vào giỏ ---
+function addToCart(id, name, price, image) {
+    // ✅ KIỂM TRA ĐĂNG NHẬP TRƯỚC KHI THÊM
+    if (!isLoggedIn) {
+        const redirectUrl = encodeURIComponent(window.location.href);
+        alert("Bạn cần đăng nhập để thêm sản phẩm vào giỏ hàng!");
+        window.location.href = `/dangnhap?redirect=${redirectUrl}`;
+        return;
+    }
+
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    const existing = cart.find((item) => item.id === id);
+    if (existing) {
+        existing.quantity += 1;
+    } else {
+        cart.push({ id, name, price: Number(price), image, quantity: 1 });
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+    alert("Đã thêm sản phẩm vào giỏ hàng!");
+
+    updateCartCount();
+}
+
+// --- Mua ngay ---
+function buyNow(id, name, price, image) {
+    // ✅ KIỂM TRA ĐĂNG NHẬP TRƯỚC KHI MUA NGAY
+    if (!isLoggedIn) {
+        const redirectUrl = encodeURIComponent("/thanhtoan");
+        alert("Bạn cần đăng nhập để mua sản phẩm!");
+        window.location.href = `/dangnhap?redirect=${redirectUrl}`;
+        return;
+    }
+
+    // Lưu sản phẩm tạm cho mua ngay
+    localStorage.setItem(
+        "checkoutProduct",
+        JSON.stringify({ id, name, price: Number(price), image, quantity: 1 })
+    );
+    localStorage.removeItem("checkoutFromCart"); // Đảm bảo không từ cart
+
+    // Chuyển sang trang thanh toán
+    window.location.href = "/thanhtoan";
+}
+
+// --- Cập nhật số lượng hiển thị trên biểu tượng giỏ hàng ---
+function updateCartCount() {
+    const cart = JSON.parse(localStorage.getItem("cart")) || [];
+    const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+    const countElement = document.getElementById("cartCount");
+    if (countElement) countElement.textContent = totalItems;
+}
+
+// Khởi tạo count khi load trang
+document.addEventListener("DOMContentLoaded", function () {
+    updateCartCount();
+    // ... các init khác
+});

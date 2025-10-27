@@ -48,7 +48,7 @@
     </section>
 
     <footer>
-        &copy; 2025 Hệ Thống Bán Hàng Trên Ứng Dụng. All rights reserved.
+        &copy; 2025 Hệ Thống Bán Hàng Trên Ứng Dụng.
     </footer>
 
     <!-- ----- js ---- -->
