@@ -23,20 +23,29 @@
           </div>
       </header>
 
+
+      {{-- Hiểm thị thông báo xóa thành viên thành công liên kết với bên MemberController --}}
       @if(session('success'))
           <p class="success">{{ session('success') }}</p>
       @endif
+      {{-- Hiểm thị thông báo "Không tìm thấy tài khoản nào có quyền 'user' và chứa 'admin' liên kết với bên MemberController --}}
+      @if(isset($message) && $message)
+        <p class="error-message">{{ $message }}</p>
+      @endif
 
-      <!-- 🔍 TÌM KIẾM THÀNH VIÊN -->
+
+
+      <!--  TÌM KIẾM THÀNH VIÊN -->
       <section>
           <h2>Tìm kiếm tài khoản</h2>
           <form action="{{ url('admin/thanhvien') }}" method="GET" class="search-form">
               <input type="text" name="keyword" placeholder="Nhập tên tài khoản hoặc Gmail..." value="{{ request('keyword') }}">
-              <select name="role">
-                  <option value="">-- Tất cả quyền --</option>
-                  <option value="admin" {{ request('role')=='admin' ? 'selected' : '' }}>Admin</option>
-                  <option value="user" {{ request('role')=='user' ? 'selected' : '' }}>User</option>
+              <select name="role" class="form-select">
+                    <option value="">-- Tất cả quyền --</option>
+                    <option value="1" {{ request('role') === '1' ? 'selected' : '' }}>Admin</option>
+                    <option value="0" {{ request('role') === '0' ? 'selected' : '' }}>User</option>
               </select>
+
               <button type="submit">Tìm kiếm</button>
               <a href="{{ url('admin/thanhvien') }}" class="reset-btn">Làm mới</a>
           </form>
@@ -44,7 +53,7 @@
           <p class="total-count">Tổng số tài khoản: <strong>{{ $thanhviens->count() }}</strong></p>
       </section>
 
-      <!-- 🧾 DANH SÁCH -->
+      <!--  DANH SÁCH -->
       <section>
           <h2>Danh sách tài khoản</h2>
           <table>
