@@ -1,8 +1,64 @@
 // ======= GIOHANG.JS (sửa) =======
-/**
- * Giữ dữ liệu cart trong localStorage với key "cart"
- * Mọi item phải có: id (số), name, price (số), image, quantity
- */
+// Giữ dữ liệu cart trong localStorage với key "cart"
+// Mọi item phải có: id (số), name, price (số), image, quantity
+
+// Định nghĩa global functions ngoài để onclick Blade gọi ngay
+window.addToCart = function (id, name, price, image) {
+    try {
+        const product = {
+            id: Number(id),
+            name: String(name),
+            price: Number(price),
+            image: String(image),
+            quantity: 1,
+        };
+
+        let cart = loadCart();
+
+        let exist = cart.find((item) => item.id === product.id);
+        if (exist) {
+            exist.quantity++;
+        } else {
+            cart.push(product);
+        }
+
+        localStorage.setItem("cart", JSON.stringify(cart));
+        alert("Đã thêm vào giỏ");
+        console.log("Cart:", cart);
+    } catch (e) {
+        console.error("Lỗi addToCart:", e);
+        alert("Lỗi thêm giỏ hàng!");
+    }
+};
+
+window.buyNow = function (id, name, price, image) {
+    try {
+        const pid = Number(id) || 0;
+        const cleanName = (name || "Sản phẩm")
+            .toString()
+            .replace(/'/g, "\\'")
+            .trim();
+        const cleanImage = (image || "").toString().trim();
+        const pprice =
+            parseFloat((price || 0).toString().replace(/[^0-9.]/g, "")) || 0;
+
+        const product = {
+            id: pid,
+            name: cleanName,
+            price: pprice,
+            image: cleanImage,
+            quantity: 1,
+        };
+
+        localStorage.setItem("checkoutProduct", JSON.stringify(product));
+        localStorage.removeItem("checkoutFromCart");
+        window.location.href = "/thanhtoan";
+        console.log("Buy now product:", product); // Debug
+    } catch (err) {
+        console.error("Lỗi buyNow:", err);
+        alert("Lỗi mua ngay: " + err.message);
+    }
+};
 
 document.addEventListener("DOMContentLoaded", () => {
     const cartItems = document.getElementById("cartItems");
@@ -24,19 +80,23 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function renderCart() {
+        if (!cartItems) {
+            console.warn("Element #cartItems not found!"); // Debug nếu HTML thiếu
+            return;
+        }
+
         cartItems.innerHTML = "";
         if (!cart || cart.length === 0) {
-            emptyCart.style.display = "block";
-            totalAmount.textContent = "0 VNĐ";
+            if (emptyCart) emptyCart.style.display = "block";
+            if (totalAmount) totalAmount.textContent = "0 VNĐ";
             updateCartCount();
             return;
         }
 
-        emptyCart.style.display = "none";
+        if (emptyCart) emptyCart.style.display = "none";
         let total = 0;
 
         cart.forEach((item, index) => {
-            // ép kiểu giá an toàn
             const price =
                 parseFloat(
                     (item.price || 0).toString().replace(/[^0-9.]/g, "")
@@ -59,9 +119,9 @@ document.addEventListener("DOMContentLoaded", () => {
                         <p>Giá: ${price.toLocaleString()} VNĐ</p>
                         <p>
                             Số lượng:
-                            <button onclick="decreaseQty(${index})">-</button>
-                            <span>${qty}</span>
                             <button onclick="increaseQty(${index})">+</button>
+                            <span>${qty}</span>
+                            <button onclick="decreaseQty(${index})">-</button>
                         </p>
                         <p><strong>Tạm tính:</strong> ${subtotal.toLocaleString()} VNĐ</p>
                         <button onclick="removeFromCart(${index})">❌ Xóa</button>
@@ -72,21 +132,24 @@ document.addEventListener("DOMContentLoaded", () => {
             cartItems.appendChild(div);
         });
 
-        totalAmount.textContent = total.toLocaleString() + " VNĐ";
+        if (totalAmount)
+            totalAmount.textContent = total.toLocaleString() + " VNĐ";
         updateCartCount();
     }
 
     function saveCart() {
         try {
             localStorage.setItem("cart", JSON.stringify(cart));
-            console.log("✅ Cart saved:", cart);
+            console.log("✅ Cart saved:", cart); // Debug
+            renderCart();
+            updateCartCount();
         } catch (err) {
             console.error("❌ Lỗi lưu cart:", err);
+            alert("Lỗi lưu giỏ hàng: " + err.message);
         }
-        renderCart();
-        updateCartCount();
     }
 
+    // Global functions cho onclick trong render
     window.increaseQty = function (index) {
         if (!cart[index]) return;
         cart[index].quantity = (parseInt(cart[index].quantity) || 1) + 1;
@@ -96,8 +159,11 @@ document.addEventListener("DOMContentLoaded", () => {
     window.decreaseQty = function (index) {
         if (!cart[index]) return;
         const q = parseInt(cart[index].quantity) || 1;
-        if (q > 1) cart[index].quantity = q - 1;
-        else cart.splice(index, 1);
+        if (q > 1) {
+            cart[index].quantity = q - 1;
+        } else {
+            cart.splice(index, 1);
+        }
         saveCart();
     };
 
@@ -107,49 +173,7 @@ document.addEventListener("DOMContentLoaded", () => {
         saveCart();
     };
 
-    // addToCart an toàn (ép kiểu, đảm bảo id & price là số)
-    window.addToCart = function (id, name, price, image) {
-        const pid = Number(id) || 0;
-        const pprice =
-            parseFloat((price || 0).toString().replace(/[^0-9.]/g, "")) || 0;
-        let existing = cart.find(
-            (item) => Number(item.id) === pid && pid !== 0
-        );
-
-        if (existing) {
-            existing.quantity = (parseInt(existing.quantity) || 1) + 1;
-        } else {
-            cart.push({
-                id: pid,
-                name: name || "Sản phẩm",
-                price: pprice,
-                image: image || "",
-                quantity: 1,
-            });
-        }
-        saveCart();
-        alert(`✅ Đã thêm "${name}" vào giỏ hàng!`);
-    };
-
-    // buyNow chuẩn (lưu checkoutProduct)
-    window.buyNow = function (id, name, price, image) {
-        const pid = Number(id) || 0;
-        const pprice =
-            parseFloat((price || 0).toString().replace(/[^0-9.]/g, "")) || 0;
-        const product = {
-            id: pid,
-            name: name || "Sản phẩm",
-            price: pprice,
-            image: image || "",
-            quantity: 1,
-        };
-
-        localStorage.setItem("checkoutProduct", JSON.stringify(product));
-        localStorage.removeItem("checkoutFromCart");
-        window.location.href = "/thanhtoan";
-    };
-
-    // checkout from cart
+    // Checkout from cart
     if (checkoutButton) {
         checkoutButton.addEventListener("click", () => {
             if (!cart || cart.length === 0) {
@@ -166,13 +190,11 @@ document.addEventListener("DOMContentLoaded", () => {
     updateCartCount();
 });
 
-// hàm loadCart an toàn
+// Hàm loadCart an toàn (global)
 function loadCart() {
     try {
-        const data = JSON.parse(localStorage.getItem("cart")) || [];
-        return Array.isArray(data) ? data : [];
-    } catch (err) {
-        console.error("❌ Lỗi đọc cart:", err);
+        return JSON.parse(localStorage.getItem("cart")) || [];
+    } catch {
         return [];
     }
 }

@@ -10,15 +10,15 @@ class SanPhamController extends Controller
     // --- Trang chủ: hiển thị tất cả sản phẩm ---
     public function showAll()
     {
-        $sanphams = Sanpham::all();
-        return view('welcome', compact('sanphams'));
+        $sanpham = Sanpham::all();
+        return view('welcome', compact('sanpham'));
     }
 
     // --- Trang admin: hiển thị danh sách và form thêm ---
     public function admin()
     {
-        $sanphams = Sanpham::all();
-        return view('admin.sanpham', compact('sanphams'));
+        $sanpham = Sanpham::all();
+        return view('admin.sanpham', compact('sanpham'));
     }
 
     // --- Thêm sản phẩm ---
@@ -53,5 +53,11 @@ class SanPhamController extends Controller
         $sanpham->delete();
 
         return redirect()->back()->with('success', 'Xóa sản phẩm thành công!');
+    }
+    
+    public function show($id)
+    {
+        $sanpham = Sanpham::findOrFail($id); // Lấy sản phẩm theo ID, lỗi 404 nếu không tồn tại
+        return view('chitietsp', compact('sanpham'));
     }
 }

@@ -10,9 +10,25 @@
 
 <body>
     <header class="header">
-        <h1>Chính Sách Vận Chuyển & Đánh Giá Khách Hàng</h1>
-        <a href="{{url('/')}}" class="home-link">Về Trang Chủ</a>
+        <h2>Vận Chuyển & Đánh Giá</h2>
+
+        <!-- Nút 3 gạch -->
+        <div class="menu-toggle" onclick="toggleMenu()">
+            &#9776;
+        </div>
+
+        <!-- Menu xổ xuống -->
+        <div class="dropdown-menu" id="dropdownMenu">
+            <a href="{{ url('/') }}">Trang chủ</a>
+
+            @if(session()->has('user'))
+                <a href="{{ url('/dangxuat') }}">Đăng xuất</a>
+            @else
+                <a href="{{ url('/dangnhap') }}">Đăng nhập</a>
+            @endif
+        </div>
     </header>
+
 
 
 

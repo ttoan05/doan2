@@ -26,3 +26,4 @@ class GiohangController extends Controller
         return view('giohang');
     }
 }
+    

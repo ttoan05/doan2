@@ -16,3 +16,7 @@ document.getElementById("reviewForm").addEventListener("submit", function (e) {
         window.location.href = "/webbanquanao"; // nếu bạn dùng Laravel thì đổi thành {{ url('/') }}
     }
 });
+//---------------
+function toggleMenu() {
+    document.getElementById("dropdownMenu").classList.toggle("show");
+}

@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
-    // kiểm tra đăng nhập (blade phải set biến isLoggedIn)
+    // kiểm tra đăng nhập
     if (typeof isLoggedIn !== "undefined" && !isLoggedIn) {
         const redirectUrl = encodeURIComponent(window.location.href);
         alert("Bạn cần đăng nhập để thanh toán!");
@@ -65,6 +65,37 @@ document.addEventListener("DOMContentLoaded", () => {
 
     renderItems();
 
+    // THÊM PHẦN NÀY: Tự động điền tên và phone từ localStorage (riêng cho từng user)
+    if (isLoggedIn && userId) {
+        const buyerNameInput = document.getElementById("buyerName");
+        const phoneInput = document.getElementById("phone");
+
+        // Key riêng cho từng user
+        const nameStorageKey = `shippingName_${userId}`;
+        const phoneStorageKey = `shippingPhone_${userId}`;
+
+        if (buyerNameInput) {
+            let savedName = localStorage.getItem(nameStorageKey);
+            // Nếu chưa lưu, dùng từ session
+            if (!savedName || savedName.trim() === "") {
+                savedName = userName;
+            }
+            // Điền nếu có giá trị
+            if (savedName && savedName.trim() !== "") {
+                buyerNameInput.value = savedName.trim();
+            }
+        }
+
+        if (phoneInput) {
+            let savedPhone = localStorage.getItem(phoneStorageKey);
+            // Điền nếu có (lần đầu phone trống, user phải nhập)
+            if (savedPhone && savedPhone.trim() !== "") {
+                phoneInput.value = savedPhone.trim();
+            }
+        }
+    }
+
+    // Phần submit form: LƯU TÊN VÀ PHONE VÀO LOCALSTORAGE SAU KHI THÀNH CÔNG
     form.addEventListener("submit", async (e) => {
         e.preventDefault();
 
@@ -99,13 +130,10 @@ document.addEventListener("DOMContentLoaded", () => {
         // nếu bất kỳ item thiếu id -> log warning (tùy bạn muốn chặn)
         const missingId = items.some((i) => !i.id);
         if (missingId) {
-            // nếu bạn muốn block khi thiếu id thì uncomment:
-            // alert("Một số sản phẩm thiếu ID, không thể thanh toán. Vui lòng kiểm tra giỏ hàng.");
             console.warn(
                 "⚠️ Một số item thiếu ID:",
                 items.filter((i) => !i.id)
             );
-            // vẫn tiếp tục gửi nhưng OrderController sẽ lưu product_id null nếu DB cho phép
         }
 
         const orderData = {
@@ -134,7 +162,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
             if (data.success) {
                 alert("✅ Thanh toán thành công! Đơn hàng đã được lưu.");
-                // dọn localStorage
+
+                // THÊM PHẦN NÀY: Lưu tên và phone vào localStorage (override nếu thay đổi)
+                if (isLoggedIn && userId) {
+                    const nameStorageKey = `shippingName_${userId}`;
+                    const phoneStorageKey = `shippingPhone_${userId}`;
+                    localStorage.setItem(nameStorageKey, buyer);
+                    localStorage.setItem(phoneStorageKey, phone);
+                }
+
+                // dọn localStorage cart
                 if (fromCart) {
                     localStorage.removeItem("cart");
                     localStorage.removeItem("checkoutFromCart");
@@ -143,7 +180,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 form.style.display = "none";
                 successMsg.style.display = "block";
-                // redirect tới lịch sử sau 1.5s
+                // redirect sau 1.5s
                 setTimeout(() => {
                     window.location.href = "/webbanquanao/";
                 }, 1500);
@@ -158,3 +195,8 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 });
+//---- thanh 3 gạch
+function toggleMenu() {
+    const menu = document.getElementById("navMenu");
+    menu.style.display = menu.style.display === "block" ? "none" : "block";
+}

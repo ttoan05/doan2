@@ -14,10 +14,17 @@
 <body>
     <div class="header-bar">
         <div class="left-space"></div>
+
         <h1>Lịch sử mua hàng</h1>
-        <div class="nav-buttons">
+
+        <!-- Nút 3 gạch -->
+        <div class="menu-toggle" onclick="toggleMenu()">&#9776;</div>
+
+        <!-- Menu xổ xuống -->
+        <div class="dropdown-menu" id="dropdownMenu">
             <a href="{{ url('/') }}">Trang chủ</a>
             <a href="{{ url('/giohang') }}">Giỏ Hàng</a>
+
             @if(session()->has('user'))
                 <a href="{{ url('/dangxuat') }}">Đăng xuất</a>
             @else
@@ -26,20 +33,22 @@
         </div>
     </div>
 
+
     <table id="historyTable">
         <thead>
             <tr>
                 <th>ID đơn hàng</th>
-                <th>Người mua</th>
                 <th>Số điện thoại</th>
                 <th>Địa chỉ</th>
                 <th>Thanh toán</th>
                 <th>Tổng tiền</th>
                 <th>Ngày đặt</th>
-                <th>Trạng thái</th>
+                
+
             </tr>
         </thead>
         <tbody id="historyContainer">
+
             @if(!session()->has('user'))
                 <tr><td colspan="9" class="empty">Bạn cần <a href="{{ url('/dangnhap') }}">đăng nhập</a> để xem lịch sử mua hàng.</td></tr>
             @else

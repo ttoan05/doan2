@@ -8,6 +8,10 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <script>
         var isLoggedIn = {{ session()->has('user') ? 'true' : 'false' }};
+        // Truyền tên từ session (fallback cho lần đầu)
+        var userName = @json(session('user')->name ?? session('user')->fullname ?? '');
+        // Truyền userId để lưu localStorage riêng cho từng tài khoản
+        var userId = @json(session('user')->id ?? '');
     </script>
     <link rel="stylesheet" href="{{ asset('resources/css/thanh.css') }}">
 
@@ -18,8 +22,16 @@
     <header class="page-header">
         <div class="header-content">
             <h1>Giỏ hàng của bạn</h1>
-            <div class="nav-buttons">
+
+            <!-- Nút menu 3 gạch -->
+            <div class="menu-icon" onclick="toggleMenu()">
+                ☰
+            </div>
+
+            <!-- Menu xổ xuống -->
+            <div class="nav-menu" id="navMenu">
                 <a href="{{ url('/') }}">Trang chủ</a>
+
                 @if(session()->has('user'))
                     <a href="{{ url('/dangxuat') }}">Đăng xuất</a>
                 @else
@@ -40,11 +52,11 @@
         <form id="checkoutForm">
             <div class="form-section">
                 <h3>Thông tin giao hàng</h3>
-                <label for="buyerName" >Họ tên người nhận:</label>
-                <input type="text" id="buyerName" placeholder="Nhập tên người mua" required>
+                <label for="buyerName">Họ tên người nhận:</label>
+                <input type="text" id="buyerName" placeholder="Nhập tên người mua" required value="">
 
                 <label for="phone">Số điện thoại:</label>
-                <input type="tel" id="phone" required>
+                <input type="tel" id="phone" placeholder="Nhập số điện thoại" required>
 
                 <label for="address">Địa chỉ giao hàng:</label>
                 <textarea id="address" required></textarea>
@@ -81,12 +93,10 @@
     <footer>© 2025 Bán hàng trên ứng dụng</footer>
 
     <!-- ---- js ---- -->
-
-
     <script>
     const THANH_TOAN_URL = "{{ url('/thanhtoan') }}";
     </script>
     <script src="{{ asset('resources/js/thanhtoan.js') }}"></script>
 </body>
 
-</html>
+</html> 

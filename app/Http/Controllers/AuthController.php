@@ -2,8 +2,10 @@
 
 
 namespace App\Http\Controllers;
+
 use Illuminate\Http\Request;
 use App\Models\taikhoan;
+use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Hash;
 
 

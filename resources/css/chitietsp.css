@@ -1,0 +1,672 @@
+/* chitietsp.css - Giao diện chi tiết sản phẩm giống Shopee (Hoàn chỉnh: Header dính top, Tabs, Mô tả, Đánh giá) */
+
+/* Làm header fixed/sticky ở top */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: #8dabe7; /* Hoặc màu gốc của header */
+    z-index: 1000;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Thêm shadow để nổi bật */
+    padding: 20px 30px; /* Điều chỉnh padding nếu cần */
+    box-sizing: border-box;
+}
+
+header .logo,
+header nav {
+    display: inline-block; /* Giữ layout header gốc */
+    vertical-align: middle;
+}
+
+/* Thêm phần CSS cho Header Bar (thêm vào cuối file damauhang.css) */
+
+/* Header Bar - Fixed Top Navigation */
+.header-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: linear-gradient(135deg, #2c3e50, #34495e);
+    color: #fff;
+    padding: 15px 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+}
+
+.left-space {
+    flex: 0 0 50px; /* Khoảng trống bên trái, có thể dùng cho logo nếu cần */
+}
+
+.header-bar h1 {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-align: center;
+    flex: 1;
+}
+
+.nav-buttons {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.nav-buttons a {
+    color: #ecf0f1;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 8px 15px;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+    font-size: 0.95rem;
+}
+
+.nav-buttons a:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #3498db;
+    transform: translateY(-1px);
+}
+
+/* Responsive cho Header */
+@media (max-width: 768px) {
+    .header-bar {
+        padding: 10px 15px;
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+
+    .left-space {
+        display: none; /* Ẩn left-space trên mobile */
+    }
+
+    .header-bar h1 {
+        order: 2;
+        flex: none;
+    }
+
+    .nav-buttons {
+        order: 3;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .nav-buttons a {
+        padding: 6px 12px;
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .header-bar h1 {
+        font-size: 1.2rem;
+    }
+
+    .nav-buttons {
+        gap: 5px;
+    }
+}
+
+/* Padding cho body để tránh overlap với fixed header */
+body {
+    padding-top: 80px; /* Điều chỉnh dựa trên chiều cao header (khoảng 70-80px) */
+    margin: 0;
+}
+
+/* Đẩy nội dung xuống dưới header (chiều cao header ~60-80px) */
+body {
+    padding-top: 80px; /* Điều chỉnh theo chiều cao thực tế của header */
+    margin: 0;
+}
+
+.product-detail-container {
+    max-width: 1200px;
+    margin: 0 auto; /* Bỏ margin-top 80px cũ */
+    padding: 20px;
+    display: flex;
+    gap: 30px;
+    background-color: #f5f5f5;
+}
+
+/* Phần còn lại giữ nguyên */
+.product-image {
+    flex: 1;
+    max-width: 500px;
+}
+
+.product-image img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.product-info {
+    flex: 1;
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.product-title {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #333;
+    line-height: 1.4;
+}
+
+.product-rating {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.stars {
+    color: #ffa500;
+    margin-right: 10px;
+    font-size: 14px;
+}
+
+.reviews {
+    color: #666;
+    font-size: 14px;
+}
+
+.flash-sale {
+    background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+    color: white;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 14px;
+    margin-bottom: 20px;
+    display: inline-block;
+}
+
+.price-section {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    gap: 10px;
+}
+
+.original-price {
+    text-decoration: line-through;
+    color: #999;
+    font-size: 16px;
+}
+
+.sale-price {
+    font-size: 24px;
+    font-weight: bold;
+    color: #e74c3c;
+}
+
+.discount {
+    background: #ff6b6b;
+    color: white;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 12px;
+}
+
+.voucher-section {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.voucher {
+    background: #f8f9fa;
+    border: 1px solid #ddd;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    color: #666;
+}
+
+.shipping {
+    background: #e8f5e8;
+    padding: 10px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    color: #28a745;
+}
+
+.size-section,
+.color-section,
+.quantity-section {
+    margin-bottom: 20px;
+}
+
+.section-label {
+    font-weight: bold;
+    margin-bottom: 5px;
+    display: block;
+    color: #333;
+    font-size: 14px;
+}
+
+.size-options,
+.color-options {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.size-btn,
+.color-btn {
+    border: 1px solid #ddd;
+    padding: 8px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    background: white;
+    transition: all 0.2s;
+    color: #000; /* Chữ màu đen mặc định cho size */
+    font-weight: normal;
+}
+
+.size-btn:hover,
+.color-btn:hover {
+    border-color: #e74c3c;
+}
+
+.size-btn.active,
+.color-btn.active {
+    border-color: #e74c3c;
+    background: #ffeaea;
+    color: #000; /* Giữ chữ đen khi active cho size */
+    font-weight: bold;
+}
+
+.color-btn.active {
+    color: white; /* Giữ trắng cho màu nếu background tối */
+}
+
+.quantity-input {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 150px;
+}
+
+.quantity-btn {
+    width: 30px;
+    height: 30px;
+    border: 1px solid #ddd;
+    background: white;
+    cursor: pointer;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 16px; /* Làm rõ dấu -/+ */
+    color: #333; /* Màu chữ đen rõ ràng */
+}
+
+.quantity-btn:hover {
+    background: #f8f9fa;
+}
+
+.quantity-input input {
+    width: 50px;
+    text-align: center;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 5px;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.btn-cart,
+.btn-buy {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    transition: background 0.2s;
+}
+
+.btn-cart {
+    background: #3498db;
+    color: white;
+}
+
+.btn-cart:hover {
+    background: #2980b9;
+}
+
+.btn-buy {
+    background: #e74c3c;
+    color: white;
+}
+
+.btn-buy:hover {
+    background: #c0392b;
+}
+
+/* Responsive cho mobile (giống Shopee) */
+@media (max-width: 768px) {
+    body {
+        padding-top: 60px; /* Giảm padding-top trên mobile */
+    }
+
+    .product-detail-container {
+        flex-direction: column;
+        padding: 10px;
+    }
+
+    .product-image {
+        max-width: 100%;
+    }
+
+    .actions {
+        flex-direction: column;
+    }
+
+    .btn-cart,
+    .btn-buy {
+        width: 100%;
+    }
+
+    .voucher-section {
+        flex-direction: column;
+    }
+}
+
+/* Phần tab cho chi tiết, mô tả và đánh giá */
+.product-tabs-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    background: #f5f5f5;
+}
+
+.tabs-container {
+    display: flex;
+    background: white;
+    border-bottom: 1px solid #ddd;
+    margin-bottom: 0;
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 15px 20px;
+    border: none;
+    background: white;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 500;
+    color: #666;
+    transition: all 0.3s;
+    border-bottom: 3px solid transparent;
+}
+
+.tab-btn.active {
+    color: #e74c3c;
+    border-bottom-color: #e74c3c;
+    background: #fff;
+}
+
+.tab-btn:hover {
+    background: #f8f9fa;
+}
+
+/* Tab content */
+.tab-content {
+    display: none;
+    background: white;
+    padding: 30px 20px;
+    border: 1px solid #ddd;
+    border-top: none;
+    border-radius: 0 0 8px 8px;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* Tab: CHI TIẾT SẢN PHẨM (Grid layout giống Shopee) */
+.details-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+    font-size: 14px;
+}
+
+.detail-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.detail-label {
+    font-weight: bold;
+    color: #333;
+    min-width: 100px;
+}
+
+.detail-value {
+    color: #666;
+    text-align: right;
+}
+
+/* Tab: MÔ TẢ SẢN PHẨM */
+.description-content {
+    line-height: 1.6;
+    color: #333;
+    font-size: 14px;
+}
+
+.description-content p {
+    margin-bottom: 15px;
+}
+
+.description-content ul {
+    list-style-type: disc;
+    padding-left: 20px;
+    margin: 15px 0;
+}
+
+.description-content li {
+    margin-bottom: 8px;
+    color: #333;
+}
+
+/* Tab: ĐÁNH GIÁ SẢN PHẨM (Cập nhật style để phù hợp tab) */
+#reviews .section-label {
+    text-align: left;
+    margin-bottom: 20px;
+    font-size: 18px;
+    color: #333;
+}
+
+.overall-rating {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    margin-bottom: 20px;
+    gap: 10px;
+}
+
+.review-item {
+    margin-bottom: 20px;
+    padding: 15px;
+    border: 1px solid #f0f0f0;
+    border-radius: 8px;
+    background: #fafafa;
+}
+
+.review-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.reviewer-name {
+    font-weight: bold;
+    color: #333;
+}
+
+.review-date {
+    color: #999;
+}
+
+.review-stars {
+    color: #ffa500;
+}
+
+.review-content {
+    color: #555;
+    line-height: 1.5;
+}
+
+.stars-input {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.star {
+    cursor: pointer;
+    color: #ddd;
+    font-size: 20px;
+}
+
+.star.selected {
+    color: #ffd700;
+}
+
+.add-review form {
+    background: #f9f9f9;
+    padding: 20px;
+    border-radius: 8px;
+    margin-top: 20px;
+}
+
+.add-review textarea {
+    width: 100%;
+    margin: 10px 0;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 10px;
+    font-family: inherit;
+}
+
+.add-review button {
+    background: #e74c3c;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.login-to-review {
+    text-align: center;
+    margin-top: 20px;
+    color: #666;
+    padding: 15px;
+    background: #f9f9f9;
+    border-radius: 8px;
+}
+
+/* Responsive cho tabs */
+@media (max-width: 768px) {
+    .tabs-container {
+        flex-direction: column;
+    }
+
+    .tab-btn {
+        border-bottom: 1px solid #ddd;
+        border-right: none;
+    }
+
+    .details-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .tab-content {
+        padding: 20px 10px;
+    }
+}
+
+/*-------*/
+/* ===== Menu 3 gạch ===== */
+.menu-toggle {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 28px;
+    color: white;
+    cursor: pointer;
+    user-select: none;
+}
+
+/* ===== Menu xổ xuống ===== */
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    right: 20px;
+    top: 70px;
+    background: white;
+    border-radius: 6px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    overflow: hidden;
+    min-width: 150px;
+    z-index: 999;
+}
+
+.dropdown-menu a {
+    display: block;
+    padding: 12px 16px;
+    color: #1976d2;
+    text-decoration: none;
+    border-bottom: 1px solid #eee;
+    font-weight: bold;
+}
+
+.dropdown-menu a:last-child {
+    border-bottom: none;
+}
+
+.dropdown-menu a:hover {
+    background: #e3f2fd;
+}
+
+/* ===== ===== */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+td,
+th {
+    word-wrap: break-word;
+}

@@ -15,16 +15,24 @@
 
 <body>
     <header class="cart-header">
-        <h2>Giỏ hàng của bạn</h2>
-        <div class="cart-header-buttons">
-            <a href="{{ url('/') }}">Trang chủ</a>
-            @if(session()->has('user'))
-                <a href="{{ url('/dangxuat') }}">Đăng xuất</a>
-            @else
-                <a href="{{ url('/dangnhap') }}">Đăng nhập</a>
-            @endif
-        </div>
-    </header>
+    <h2>Giỏ hàng của bạn</h2>
+
+    <!-- Nút 3 gạch -->
+    <div class="menu-toggle" onclick="toggleMenu()">
+        &#9776; <!-- icon 3 gạch -->
+    </div>
+
+    <!-- Menu xổ xuống -->
+    <div class="dropdown-menu" id="dropdownMenu">
+        <a href="{{ url('/') }}">Trang chủ</a>
+        @if(session()->has('user'))
+            <a href="{{ url('/dangxuat') }}">Đăng xuất</a>
+        @else
+            <a href="{{ url('/dangnhap') }}">Đăng nhập</a>
+        @endif
+    </div>
+</header>
+
 
     <h2>Danh sách sản phẩm</h2>
     <div class="cart-container">
@@ -58,6 +66,23 @@
 
    
     <script src="{{ asset('resources/js/giohang.js') }}"></script>
+    <script>
+    function toggleMenu() {
+        let menu = document.getElementById("dropdownMenu");
+        menu.style.display = (menu.style.display === "block") ? "none" : "block";
+    }
+
+    // Ẩn menu khi click ra ngoài
+    document.addEventListener("click", function(event) {
+        let menu = document.getElementById("dropdownMenu");
+        let toggle = document.querySelector(".menu-toggle");
+
+        if (!menu.contains(event.target) && !toggle.contains(event.target)) {
+            menu.style.display = "none";
+        }
+    });
+</script>
+
 </body>
 
 </html>

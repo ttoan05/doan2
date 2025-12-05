@@ -177,3 +177,18 @@ document.addEventListener("DOMContentLoaded", function () {
     updateCartCount();
     // ... các init khác
 });
+//thanh nap ban menu
+function toggleMenu() {
+    let menu = document.getElementById("dropdownMenu");
+    menu.style.display = menu.style.display === "block" ? "none" : "block";
+}
+
+// Ấn ra ngoài để đóng menu
+document.addEventListener("click", function (e) {
+    const menu = document.getElementById("dropdownMenu");
+    const toggle = document.querySelector(".menu-toggle");
+
+    if (!menu.contains(e.target) && !toggle.contains(e.target)) {
+        menu.style.display = "none";
+    }
+});

@@ -91,3 +91,66 @@ footer {
     color: #333;
     margin-top: 50px;
 }
+
+/*---------------*/
+/* ===== HEADER ===== */
+.header {
+    width: 100%;
+    background: #7fa8e6;
+    padding: 30px 20px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+
+    display: flex;
+    justify-content: center; /* Giữ nội dung trung tâm */
+    align-items: center;
+}
+
+/* Chữ nằm giữa tuyệt đối */
+.header h2 {
+    margin: 0;
+    color: white;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* Nút 3 gạch nằm góc phải */
+.menu-toggle {
+    position: absolute;
+    right: 60px; /* đẩy về bên phải */
+    font-size: 26px;
+    cursor: pointer;
+    color: white;
+}
+
+/* Menu xổ xuống */
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    right: 20px;
+    top: 60px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    padding: 10px 0;
+    width: 150px;
+}
+
+.dropdown-menu a {
+    display: block;
+    padding: 10px 15px;
+    color: #333;
+    text-decoration: none;
+}
+
+.dropdown-menu a:hover {
+    background: #f0f0f0;
+}
+
+/* Hiện menu */
+.dropdown-menu.show {
+    display: block;
+}

@@ -8,7 +8,7 @@ body {
 /* ===== Header & Footer ===== */
 header,
 footer {
-    background-color: #1976d2;
+    background-color: #7fa8e6;
     color: white;
     padding: 10px 20px;
     text-align: center;
@@ -16,7 +16,7 @@ footer {
 
 /* ===== HEADER THANH TIÊU ĐỀ ===== */
 .page-header {
-    background-color: #1976d2; /* Màu xanh chính */
+    background-color: #7fa8e6; /* Màu xanh chính */
     color: white;
     padding: 25px 0;
     position: relative;
@@ -171,4 +171,44 @@ button:hover {
     color: #1976d2;
     border-bottom: 2px solid #1976d2;
     padding-bottom: 10px;
+}
+
+/* ===== Nút Menu (3 gạch) ===== */
+.menu-icon {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 26px;
+    font-weight: bold;
+    cursor: pointer;
+    color: white;
+}
+
+/* ===== Menu xổ xuống ===== */
+.nav-menu {
+    position: absolute;
+    right: 20px;
+    top: 70px;
+    background: white;
+    color: #1976d2;
+    width: 160px;
+    border-radius: 8px;
+    padding: 10px 0;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.15);
+    display: none; /* mặc định ẩn */
+    flex-direction: column;
+    z-index: 100;
+}
+
+.nav-menu a {
+    padding: 10px 15px;
+    display: block;
+    text-decoration: none;
+    color: #1976d2;
+    font-weight: 600;
+}
+
+.nav-menu a:hover {
+    background: #e3f2fd;
 }

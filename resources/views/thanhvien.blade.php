@@ -10,8 +10,12 @@
 <body>
   <div class="sidebar">
       <h2>Shop Quần Áo</h2>
-      <a href="{{ url('/admin') }}">📦 Quản lý sản phẩm</a>
+      <a href="{{ url('/admin') }}">🧾 Quản lý sản phẩm</a>
       <a href="{{ url('/thanhvien') }}" class="active">👥 Quản lý thành viên</a>
+      <a href="{{ url('admin/doanhthu') }}">📊 Quản lý doanh thu</a>
+      <a href="{{ url('admin/duyethang') }}">📦 Duyệt đơn hàng</a>
+      <a href="{{ url('admin/khohang') }}" >🏬 Quản lý kho</a>
+
   </div>
 
   <main>
@@ -57,31 +61,31 @@
       <section>
           <h2>Danh sách tài khoản</h2>
           <table>
-              <tr>
-                  <th>ID</th>
-                  <th>Tài khoản</th>
-                  <th>Mật khẩu</th>
-                  <th>Gmail</th>
-                  <th>Role</th>
-                  <th>Hành động</th>
-              </tr>
-              @foreach($thanhviens as $tv)
-              <tr>
-                  <td>{{ $tv->id }}</td>
-                  <td>{{ $tv->taikhoan }}</td>
-                  <td>{{ $tv->matkhau }}</td>
-                  <td>{{ $tv->email }}</td>
-                  <td>{{ $tv->role }}</td>
-                  <td>
-                      <form action="{{ url('admin/thanhvien/'.$tv->id) }}" method="POST" style="display:inline;">
-                          @csrf
-                          @method('DELETE')
-                          <button type="submit" class="delete-btn" onclick="return confirm('Xóa tài khoản này?')">Xóa</button>
-                      </form>
-                  </td>
-              </tr>
-              @endforeach
-          </table>
+                <tr>
+                    <th>ID</th>
+                    
+                    <th>Gmail</th>
+                    <th>Phân quyền</th>
+                    <th>Hành động</th>
+                </tr>
+
+                @foreach($thanhviens as $tv)
+                <tr>
+                    <td>{{ $tv->id }}</td>
+                    
+                    <td>{{ $tv->email }}</td>
+                    <td>{{ $tv->role == 1 ? 'Admin' : 'User' }}</td>
+                    <td>
+                        <form action="{{ url('admin/thanhvien/'.$tv->id) }}" method="POST" style="display:inline;">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="delete-btn" onclick="return confirm('Xóa tài khoản này?')">Xóa</button>
+                        </form>
+                    </td>
+                </tr>
+                @endforeach
+            </table>
+
       </section>
   </main>
     <script src="{{ asset('resources/js/thanhvien.js') }}"></script>

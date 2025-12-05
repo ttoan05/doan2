@@ -13,8 +13,12 @@
     <div class="sidebar">
         <h2>Shop Quần Áo</h2>
         <div class="menu-title">🏠 Trang chủ</div> <!-- Không nhấn được -->
-        <a href="{{ url('admin/sanpham') }}" class="active"><i>📦</i> Quản lý sản phẩm</a>
+        <a href="{{ url('admin/sanpham') }}" class="active"><i>🧾</i> Quản lý sản phẩm</a>
         <a href="{{ url('admin/thanhvien') }}"><i>👥</i> Quản lý thành viên</a>
+        <a href="{{ url('admin/doanhthu') }}">📊 Quản lý doanh thu</a>
+        <a href="{{ url('admin/duyethang') }}" >📦 Duyệt đơn hàng</a>
+        <a href="{{ url('admin/khohang') }}" >🏬 Quản lý kho</a>
+
     </div>
 
     <!-- Main -->

@@ -62,7 +62,7 @@ class LoginController extends Controller
             Session::put('user', $user);
 
             // Lấy URL redirect (nếu có, ví dụ từ query param)
-            $redirect = $request->get('redirect', '/');
+            $redirect = $request->get('redirect', '/');  //truy cập vô vỏ hàng nếu mà chưa đăng nhập thì trả về đăng nhập
 
             // ✅ Nếu là admin thì chuyển đến trang admin
             if ($user->role == 1) {

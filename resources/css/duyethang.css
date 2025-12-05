@@ -1,0 +1,128 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    background: #f5f7fa;
+}
+
+/* ================= TOPBAR NẰM NGANG ================= */
+.topbar {
+    width: 100%;
+    background: #2d415e;
+    color: white;
+    padding: 18px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.topbar h1 {
+    font-size: 24px;
+    font-weight: 600;
+}
+
+.topbar-buttons a {
+    padding: 10px 15px;
+    border-radius: 8px;
+    text-decoration: none;
+    margin-left: 10px;
+    color: white;
+}
+
+.btn-blue {
+    background: #1e88e5;
+}
+
+.btn-blue:hover {
+    background: #1565c0;
+}
+
+.btn-red {
+    background: #d9534f;
+}
+
+.btn-red:hover {
+    background: #c9302c;
+}
+
+/* ================= SIDEBAR BÊN TRÁI ================= */
+.sidebar {
+    width: 260px;
+    background: #0b1e3f;
+    color: white;
+    padding: 30px 20px;
+    height: calc(100vh - 70px); /* trừ topbar */
+    position: fixed;
+    top: 70px;
+}
+
+.sidebar h2 {
+    margin-bottom: 30px;
+}
+
+.sidebar a {
+    display: block;
+    color: #dce6f3;
+    padding: 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    margin-bottom: 10px;
+    transition: 0.2s;
+}
+
+.sidebar a:hover {
+    background: #1c2f57;
+}
+
+.sidebar a.active {
+    background: #1e88e5;
+    color: white;
+}
+
+/* ================= MAIN CONTENT ================= */
+.main {
+    margin-left: 260px;
+    padding: 30px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    margin-top: 20px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* TABLE */
+.detail-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.detail-table th {
+    background: #1e88e5;
+    color: white;
+    padding: 12px;
+    text-align: left;
+}
+
+.detail-table td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+}
+
+.detail-table tr:hover {
+    background: #f1f6ff;
+}
+
+.badge {
+    background: #1e88e5;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 6px;
+}

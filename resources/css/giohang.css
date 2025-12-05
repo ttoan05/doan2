@@ -8,7 +8,7 @@ body {
 
 /* ---- Thanh tiêu đề (giống ảnh Lịch sử mua hàng) ---- */
 .cart-header {
-    background-color: #1976d2;
+    background-color: #7fa8e6;
     color: white;
     text-align: center;
     padding: 20px 0;
@@ -33,7 +33,7 @@ body {
 
 .cart-header-buttons a {
     background-color: white;
-    color: #1976d2;
+    color: #7fa8e6;
     border: none;
     padding: 8px 16px;
     border-radius: 6px;
@@ -223,4 +223,47 @@ footer {
     width: 100%; /* Chiều ngang full trang */
     font-size: 14px;
     z-index: 100;
+}
+
+/*--*/
+/* --- Nút menu 3 gạch --- */
+.menu-toggle {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 26px;
+    cursor: pointer;
+    color: white;
+    user-select: none;
+}
+
+/* --- Menu xổ xuống --- */
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    right: 20px;
+    top: 70px;
+    background: white;
+    border-radius: 6px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    min-width: 150px;
+    z-index: 999;
+}
+
+.dropdown-menu a {
+    display: block;
+    padding: 12px 16px;
+    color: #1976d2;
+    text-decoration: none;
+    border-bottom: 1px solid #eee;
+}
+
+.dropdown-menu a:last-child {
+    border-bottom: none;
+}
+
+.dropdown-menu a:hover {
+    background: #e3f2fd;
 }
