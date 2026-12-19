@@ -10,7 +10,8 @@ class AdminController extends Controller
 {
     public function admin()
     {
-        $sanphams = Sanpham::all();  // ← Sử dụng PascalCase
+      //  $sanphams = Sanpham::all();  // ← Sử dụng PascalCase
+      $sanphams = Sanpham::with('mausac')->get();
         return view('admin', compact('sanphams'));
     }
 

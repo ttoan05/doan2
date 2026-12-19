@@ -42,7 +42,7 @@
     </header>
 
 
-    <div class="checkout-container">
+    {{-- <div class="checkout-container">
         <div class="order-summary">
             <h3>Tóm tắt đơn hàng</h3>
             <div id="orderItems">
@@ -62,23 +62,39 @@
                 <textarea id="address" required></textarea>
             </div>
 
-            <div class="form-section">
+
+            <form id="checkoutForm" method="POST" action="{{ url('/checkout') }}">
+                @csrf
+
+                <input type="hidden" name="amount" id="amount">
+
+                <div class="form-section">
                 <h3>Phương thức thanh toán</h3>
+
                 <label for="paymentMethod">Chọn phương thức:</label>
-                <select id="paymentMethod">
-                    <option value="cod">Thanh toán khi nhận hàng (COD)</option>
-                    <option value="momo">Ví điện tử (Momo/ZaloPay)</option>
-                    <option value="banking">Chuyển khoản ngân hàng</option>
+
+                <select id="paymentMethod" name="payment_method">
+                <option value="cod">Thanh toán khi nhận hàng</option>
+                <option value="momo">Ví MoMo</option>
+                <option value="vnpay">Chuyển khoản</option>
+                
                 </select>
-            </div>
 
-            <div class="form-section">
-                <label for="note">Ghi chú:</label>
-                <textarea id="note" placeholder="Nhập ghi chú cho đơn hàng (không bắt buộc)"></textarea>
-            </div>
+                </div>
 
-            <button type="submit">Xác nhận thanh toán</button>
-        </form>
+                <div class="form-section">
+
+                <label for="note">Ghi chú</label>
+
+                <textarea id="note" name="note"></textarea>
+
+                </div>
+
+                <button type="submit">
+                Xác nhận thanh toán
+                </button>
+
+            </form>
 
         <div class="success-message" id="successMsg" style="display:none;">
             <h3>✅ Đơn hàng của bạn đã được ghi nhận!</h3>
@@ -88,7 +104,76 @@
                 <a href="{{ url('/giohang') }}">Xem giỏ hàng</a>
             </div>
         </div>
+    </div> --}}
+    
+   <form id="checkoutForm" method="POST" action="{{ url('/checkout') }}">
+        @csrf
+        <input type="hidden" name="amount" id="amount">
+
+        <div class="checkout-layout">
+
+            <!-- LEFT -->
+            <div class="checkout-left">
+
+                <!-- Thông tin giao hàng -->
+                <div class="card">
+                    <h3>📦 Thông tin giao hàng</h3>
+
+                    <label for="buyerName">Họ tên người nhận</label>
+                    <input type="text" id="buyerName" name="buyerName" required>
+
+                    <label for="phone">Số điện thoại</label>
+                    <input type="tel" id="phone" name="phone" required>
+
+                    <label for="address">Địa chỉ giao hàng</label>
+                    <textarea id="address" name="address" required></textarea>
+                </div>
+
+                <!-- Phương thức thanh toán -->
+                <div class="card">
+                    <h3>💳 Phương thức thanh toán</h3>
+
+                    <label for="paymentMethod">Chọn phương thức</label>
+                    <select id="paymentMethod" name="payment_method">
+                        <option value="cod">Thanh toán khi nhận hàng</option>
+                        <option value="momo">Ví MoMo</option>
+                        <option value="vnpay">Chuyển khoản</option>
+                    </select>
+
+                    <label for="note">Ghi chú</label>
+                    <textarea id="note" name="note"></textarea>
+                </div>
+
+            </div>
+
+            <!-- RIGHT -->
+            <div class="checkout-right">
+                <div class="card">
+                    <h3>🛒 Đơn hàng của bạn</h3>
+
+                    <div id="orderItems"></div>
+
+                    <div class="total-box">
+                        <span>Tổng cộng:</span>
+                        <strong id="totalPrice">0đ</strong>
+                    </div>
+
+                    <button type="submit" class="btn-checkout">
+                        Xác nhận thanh toán
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </form>
+
+    <!-- SUCCESS -->
+    <div class="success-message" id="successMsg" style="display:none;">
+        <h3>✅ Đơn hàng đã được ghi nhận!</h3>
+        <p>Cảm ơn bạn đã mua sắm</p>
+        <a href="{{ url('/') }}">Về trang chủ</a>
     </div>
+
 
     <footer>© 2025 Bán hàng trên ứng dụng</footer>
 
@@ -100,3 +185,5 @@
 </body>
 
 </html> 
+
+

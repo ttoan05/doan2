@@ -9,10 +9,11 @@
         var isLoggedIn = {{ session()->has('user') ? 'true' : 'false' }};
     </script>
     <link href="{{ asset('resources/css/trangchu.css') }}" rel="stylesheet">
-    <link href="{{ asset('resources/css/thanhtoan.css') }}" rel="stylesheet">
-    <link href="{{ asset('resources/css/quangcao.css') }}" rel="stylesheet">
+    {{-- <link href="{{ asset('resources/css/thanhtoan.css') }}" rel="stylesheet">
+    <link href="{{ asset('resources/css/quangcao.css') }}" rel="stylesheet"> --}}
     <!-- CSS riêng cho trang chi tiết sản phẩm -->
     <link href="{{ asset('resources/css/chitietsp.css') }}" rel="stylesheet">
+    @php use Illuminate\Support\Str; @endphp
     <title>{{ $sanpham->tensanpham }} - THOITRANGSHOP</title>
 </head>
 <body>
@@ -38,80 +39,171 @@
 
 
     <!-- Nội dung chi tiết sản phẩm -->
-    <div class="product-detail-container">
-        <div class="product-image">
-            <img src="{{ $sanpham->hinhanh }}" alt="{{ $sanpham->tensanpham }}">
+   
+
+<div class="product-detail-container">
+    <div class="product-image">
+        @php
+            $firstImage = $mausac[0]->hinhanh ?? $sanpham->hinhanh;
+            $firstImageUrl = Str::startsWith($firstImage, ['http://', 'https://'])
+                ? $firstImage
+                : asset(ltrim($firstImage, '/'));
+        @endphp
+
+        <img
+            id="main-image"
+            src="{{ $firstImageUrl }}"
+            alt="{{ $sanpham->tensanpham }}"
+            data-default-src="{{ $firstImageUrl }}"
+            style="max-width: 100%;"
+        >
+    </div>
+
+    <div class="product-info">
+        <div class="product-title">{{ $sanpham->tensanpham }}</div>
+
+        <div class="product-rating">
+            <span class="stars">★★★★★ 4.9</span>
+            <span class="reviews">423 đánh giá</span>
         </div>
-        <div class="product-info">
-            <div class="product-title">{{ $sanpham->tensanpham }}</div>
-           
-            <div class="product-rating">
-                <span class="stars">★★★★★ 4.9</span>
-                <span class="reviews">423 đánh giá</span>
-            </div>
-           
-            <div class="flash-sale">FLASH SALE</div>
-           
-            <div class="price-section">
-                <span class="original-price">{{ number_format($sanpham->gia * 1.3, 0, ',', '.') }}đ</span>
-                <span class="sale-price">{{ number_format($sanpham->gia, 0, ',', '.') }}đ</span>
+
+        <div class="flash-sale">FLASH SALE</div>
+
+        <div class="price-section">
+            <span class="original-price">
+                {{ number_format($giaGoc, 0, ',', '.') }}đ
+            </span>
+
+            <span class="sale-price">
+                {{ number_format($giaHienThi, 0, ',', '.') }}đ
+            </span>
+
+            @if($dangFlashSale)
+                <span class="discount">🔥 Flash Sale -{{ $phantramGiam }}%</span>
+            @else
                 <span class="discount">-30%</span>
+            @endif
+        </div>
+
+        <div class="voucher-section">
+            <div class="voucher">Voucher Cửa hàng Giảm 10%</div>
+            <div class="voucher">Giảm 10%</div>
+            <div class="voucher">Giảm 10%</div>
+        </div>
+
+        <div class="shipping">
+            Vận chuyển: Miễn phí vận chuyển cho đơn hàng từ 200k. Nhận hàng trong 2-3 ngày.
+        </div>
+
+        <div class="size-section">
+            <label class="section-label">Size</label>
+            <div class="size-options">
+                <button type="button" class="size-btn" data-size="S">S</button>
+                <button type="button" class="size-btn active" data-size="M">M</button>
+                <button type="button" class="size-btn" data-size="L">L</button>
+                <button type="button" class="size-btn" data-size="XL">XL</button>
+                <button type="button" class="size-btn" data-size="XXL">XXL</button>
             </div>
-           
-            <div class="voucher-section">
-                <div class="voucher">Voucher Cửa hàng Giảm 10%</div>
-                <div class="voucher">Giảm 10%</div>
-                <div class="voucher">Giảm 10%</div>
+        </div>
+
+        <div class="color-section">
+            <label class="section-label">Màu sắc</label>
+            <div class="color-options">
+                @foreach($mausac as $index => $mau)
+                    @php
+                        $imageUrl = Str::startsWith($mau->hinhanh, ['http://', 'https://'])
+                            ? $mau->hinhanh
+                            : asset(ltrim($mau->hinhanh, '/'));
+                    @endphp
+
+                    <button
+                        type="button"
+                        class="color-btn {{ $index == 0 ? 'active' : '' }}"
+                        data-id="{{ $mau->id }}"
+                        data-color="{{ $mau->ten_mau }}"
+                        data-image="{{ $imageUrl }}"
+                        style="background: {{ $mau->ma_mau }}; color: {{ $mau->mau_chu ?? 'white' }};"
+                        
+                        @if(isset($mau->so_luong) && $mau->so_luong == 0)
+                            disabled
+                        @endif
+                    >
+                        {{ $mau->ten_mau }}
+
+                        @if(isset($mau->so_luong) && $mau->so_luong == 0)
+                            (Hết hàng)
+                        @endif
+                    </button>
+                @endforeach
             </div>
-           
-            <div class="shipping">
-                Vận chuyển: Miễn phí vận chuyển cho đơn hàng từ 200k. Nhận hàng trong 2-3 ngày.
+        </div>
+
+        <div class="quantity-section">
+            <label class="section-label">Số lượng</label>
+            <div class="quantity-input">
+                <button type="button" class="quantity-btn" onclick="decreaseQty()">-</button>
+                <input type="number" id="quantity" value="1" min="1" max="10">
+                <button type="button" class="quantity-btn" onclick="increaseQty()">+</button>
             </div>
-           
-            <!-- Size -->
-            <div class="size-section">
-                <label class="section-label">Size</label>
-                <div class="size-options">
-                    <button type="button" class="size-btn" data-size="S">S</button>
-                    <button type="button" class="size-btn active" data-size="M">M</button>
-                    <button type="button" class="size-btn" data-size="L">L</button>
-                    <button type="button" class="size-btn" data-size="XL">XL</button>
-                    <button type="button" class="size-btn" data-size="XXL">XXL</button>
-                </div>
-            </div>
-           
-            <!-- Màu sắc -->
-            <div class="color-section">
-                <label class="section-label">Màu sắc</label>
-                <div class="color-options">
-                    <button type="button" class="color-btn active" data-color="Đen" style="background: #000; color: white;">Đen</button>
-                    <button type="button" class="color-btn" data-color="2 Màu" style="background: #ccc; color: black;">Trắng</button>
-                    <button type="button" class="color-btn" data-color="3 Màu" style="background: #999; color: black;">Xanh</button>
-                    <button type="button" class="color-btn" data-color="Mocha Brown" style="background: #8B4513; color: white;">Đỏ</button>
-                </div>
-            </div>
-           
-            <!-- Số lượng -->
-            <div class="quantity-section">
-                <label class="section-label">Số lượng</label>
-                <div class="quantity-input">
-                    <button type="button" class="quantity-btn" onclick="decreaseQty()">-</button>
-                    <input type="number" id="quantity" value="1" min="1" max="10">
-                    <button type="button" class="quantity-btn" onclick="increaseQty()">+</button>
-                </div>
-            </div>
-           
-            <!-- Actions -->
-           <div class="actions">
-                <button type="button" class="btn-cart" onclick="addToCart({{ $sanpham->id }}, '{{ $sanpham->tensanpham }}', {{ $sanpham->gia }}, '{{ $sanpham->hinhanh }}'); window.location.href = '{{ url('/giohang') }}';">
-                    Thêm vào giỏ
-                </button>
-                <button type="button" class="btn-buy" onclick="buyNowFromDetail({{ $sanpham->id }}, '{{ $sanpham->tensanpham }}', {{ $sanpham->gia }}, '{{ $sanpham->hinhanh }}'); window.location.href = '{{ url('/thanhtoan') }}';">
-                    Mua ngay
-                </button>
-            </div>
+        </div>
+
+        <div class="actions">
+           <button type="button" class="btn-cart"
+                onclick="handleAddCartAndGo(
+                    {{ $sanpham->id }},
+                    '{{ $sanpham->tensanpham }}',
+                    {{ $giaHienThi }},
+                    document.getElementById('main-image').src
+                )">
+                Thêm vào giỏ
+            </button>
+            <button type="button" class="btn-buy"
+                onclick="buyNowFromDetail(
+                    {{ $sanpham->id }},
+                    '{{ $sanpham->tensanpham }}',
+                    {{ $giaHienThi }},
+                    document.getElementById('main-image').src
+                ); window.location.href='{{ url('/thanhtoan') }}';">
+                Mua ngay
+            </button>
         </div>
     </div>
+</div>
+
+    <!-- Gợi ý sản phẩm -->
+    @if(isset($sanPhamLienQuan) && $sanPhamLienQuan->count())
+
+    <div class="related-products-section">
+        <h3 class="related-title">🔥 GỢI Ý SẢN PHẨM PHÙ HỢP</h3>
+
+        <div class="related-products">
+            @foreach($sanPhamLienQuan as $item)
+            <a href="{{ url('/sanpham/' . $item->id) }}" class="related-card">
+                <img src="{{ $item->hinhanh }}" alt="{{ $item->tensanpham }}">
+                <div class="related-info">
+                    <p class="related-name">{{ $item->tensanpham }}</p>
+                    <div class="price-box">
+                        <span class="original-price">
+                            {{ number_format($item->gia, 0, ',', '.') }}đ
+                        </span>
+
+                        <span class="sale-price">
+                            {{ number_format($item->gia_mac_dinh, 0, ',', '.') }}đ
+                        </span>
+
+                        <span class="discount-badge">
+                            -{{ round((($item->gia - $item->gia_mac_dinh) / $item->gia) * 100) }}%
+                        </span>
+                    </div>
+                </div>
+            </a>
+            @endforeach
+        </div>
+    </div>
+    @endif
+
+
+
 
     <!-- Phần tab cho chi tiết, mô tả và đánh giá (giống Shopee) -->
     <div class="product-tabs-section">
@@ -277,8 +369,10 @@
     </footer>
 
     <!-- Scripts giống welcome, cộng thêm JS riêng cho chi tiết và tabs -->
+    
     <script src="{{asset('resources/js/trangchu.js')}}"></script>
     <script src="{{ asset('resources/js/chitietsp.js') }}"></script>
+    <script src="{{ asset('resources/js/giohang.js') }}"></script>
     <script>
         // JS cho tab switching
         document.querySelectorAll('.tab-btn').forEach(btn => {

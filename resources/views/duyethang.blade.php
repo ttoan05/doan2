@@ -26,6 +26,8 @@
         <a href="{{ url('admin/doanhthu') }}">📊 Quản lý doanh thu</a>
         <a href="{{ url('admin/duyethang') }}" class="active">📦 Duyệt đơn hàng</a>
         <a href="{{ url('admin/khohang') }}">🏬 Quản lý kho</a>
+        <a href="{{ url('admin/chatadmin') }}" >💬 Chat Messger</a>
+        <a href="{{ url('admin/saleadmin') }}" >🔥 Quản lý Sale</a>
     </div>
 
     <!-- MAIN CONTENT -->
@@ -57,7 +59,7 @@
                             <td>{{ $order->buyer }}</td>
                             <td>{{ $order->phone }}</td>
                             <td>{{ $order->address }}</td>
-                            <td>{{ number_format($order->total_price) }} VNĐ</td>
+                            <td>{{ number_format($order->total) }} VNĐ</td>
                             <td>{{ $order->created_at->format('d/m/Y H:i') }}</td>
 
                             <td>

@@ -1,0 +1,188 @@
+/* RESET */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+/* ===== HEADER ===== */
+.header {
+    background: #5b8def;
+    color: white;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding: 0 20px;
+}
+
+.logo {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 22px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.menu-icon {
+    margin-left: auto;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+/* ===== DROPDOWN ===== */
+.dropdown-menu {
+    position: absolute;
+    top: 60px;
+    right: 20px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    display: none;
+    min-width: 170px;
+    z-index: 100;
+}
+
+.dropdown-menu a {
+    display: block;
+    padding: 12px 15px;
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+}
+
+.dropdown-menu a:hover {
+    background: #f1f5f9;
+}
+
+/* ===== MAIN ===== */
+.sale-container {
+    padding-bottom: 80px;
+}
+
+.sale-title {
+    margin: 20px;
+    font-size: 22px;
+}
+
+/* ===== Thời gian hết giảm giá ===== */
+.countdown-box {
+    margin: 0 20px 10px;
+    background: #fee2e2;
+    color: #b91c1c;
+    display: inline-block;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+/* ===== PRODUCT LIST (NGANG) ===== */
+.product-list {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+}
+
+.product-list::-webkit-scrollbar {
+    height: 8px;
+}
+
+.product-list::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
+
+/* ===== PRODUCT CARD ===== */
+.product-card {
+    min-width: 260px;
+    max-width: 260px;
+    height: 420px;
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    transition: transform 0.25s;
+}
+
+.product-card:hover {
+    transform: translateY(-6px);
+}
+
+/* IMAGE */
+.product-card img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+/* NAME */
+.product-card h3 {
+    font-size: 16px;
+    margin: 10px 0 6px;
+    height: 42px;
+    overflow: hidden;
+}
+
+/* SALE BADGE */
+.sale-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: #ef4444;
+    color: white;
+    padding: 4px 10px;
+    font-size: 13px;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+/* PRICE */
+.old-price {
+    text-decoration: line-through;
+    color: #9ca3af;
+    font-size: 14px;
+}
+
+.price {
+    color: #dc2626;
+    font-weight: bold;
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+/* BUTTON */
+.btn-buy {
+    background: #16a34a;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 10px;
+    font-size: 15px;
+    cursor: pointer;
+    width: 100%;
+}
+
+.btn-buy:hover {
+    background: #15803d;
+}
+
+/* ===== FOOTER ===== */
+footer {
+    background: #5b8def;
+    color: white;
+    text-align: center;
+    padding: 10px;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+}

@@ -670,3 +670,131 @@ td,
 th {
     word-wrap: break-word;
 }
+
+/* ===== SẢN PHẨM LIÊN QUAN ===== */
+
+.related-products-section {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 20px;
+    background: #f5f5f5;
+}
+
+.related-title {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 16px;
+    color: #333;
+}
+
+/* Container ngang */
+.related-products {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+    scroll-snap-type: x mandatory;
+}
+
+/* Ẩn scrollbar xấu */
+.related-products::-webkit-scrollbar {
+    height: 6px;
+}
+.related-products::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 10px;
+}
+
+/* Card sản phẩm */
+.related-card {
+    flex: 0 0 200px; /* QUAN TRỌNG: khóa chiều ngang */
+    background: #fff;
+    border-radius: 8px;
+    text-decoration: none;
+    color: inherit;
+    position: relative; /* THÊM DÒNG NÀY */
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease;
+    scroll-snap-align: start;
+}
+
+.related-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Ảnh đồng nhất */
+.related-card img {
+    width: 100%;
+    height: 220px; /* FIX chiều cao */
+    object-fit: cover; /* KHÔNG vỡ hình */
+    border-radius: 8px 8px 0 0;
+}
+
+/* Info */
+.related-info {
+    padding: 10px;
+}
+
+.related-name {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    height: 36px;
+    overflow: hidden;
+}
+
+.color-btn.sold-out {
+    opacity: 0.4;
+    filter: grayscale(100%);
+    cursor: not-allowed;
+}
+
+/* ===== GIÁ GỢI Ý ===== */
+
+.price-box {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.original-price {
+    text-decoration: line-through;
+    color: #999;
+    font-size: 13px;
+}
+
+.sale-price {
+    color: #e74c3c;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+.discount-badge {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background: red;
+    color: white;
+    font-size: 12px;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+/*=============== Tối màu sản phẩm khi hết số lượng ==================*/
+
+.out-of-stock {
+    opacity: 0.4;
+    position: relative;
+}
+
+.out-of-stock::after {
+    content: "HẾT HÀNG";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: red;
+    color: white;
+    padding: 4px 8px;
+    font-size: 12px;
+}

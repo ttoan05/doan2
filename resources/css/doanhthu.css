@@ -203,3 +203,74 @@ body {
     border-color: #ccc;
     cursor: not-allowed;
 }
+
+/* phần css hiện thị biều đồ  */
+/* canvas {
+    background: #fff;
+    border-radius: 12px;
+    padding: 10px;
+} */
+
+/* ===== BOX CHA ===== */
+.order-box {
+    display: block;
+    position: relative;
+}
+
+/* ===== THÔNG TIN ===== */
+.order-info {
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 10px;
+}
+
+/* TEXT */
+.order-info p {
+    margin: 4px 0;
+}
+
+.order-info b {
+    color: #374151;
+}
+
+/* ===== SẢN PHẨM ===== */
+.order-items {
+    position: absolute;
+
+    top: 10px; /* 🔥 kéo lên cao */
+    left: 30%; /* 🔥 nằm dưới cột số lượng */
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 6px;
+}
+
+/* ===== ITEM ===== */
+.item-row {
+    display: flex;
+    flex-direction: column; /* 🔥 tên trên - ảnh dưới */
+    align-items: center;
+    gap: 6px;
+}
+
+/* ===== TÊN ===== */
+.item-name {
+    font-weight: 600;
+    font-size: 15px;
+    margin: 0;
+    text-align: center;
+}
+
+/* ===== ẢNH ===== */
+.item-row img,
+.detail-row img {
+    width: 80px !important; /* 🔥 to hơn */
+    height: 80px !important;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    padding: 4px;
+    background: #fff;
+}

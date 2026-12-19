@@ -152,7 +152,9 @@ body {
     border-bottom: 1px solid #e9ecef;
     max-height: 0;
     overflow: hidden;
-    transition: max-height 0.4s ease, padding 0.4s ease;
+    transition:
+        max-height 0.4s ease,
+        padding 0.4s ease;
 }
 
 .order-info.expanded {
@@ -179,7 +181,9 @@ body {
     padding: 0 20px;
     max-height: 0;
     overflow: hidden;
-    transition: max-height 0.4s ease, padding 0.4s ease;
+    transition:
+        max-height 0.4s ease,
+        padding 0.4s ease;
 }
 
 .products-section.expanded {
@@ -322,7 +326,9 @@ body {
 .order-total {
     opacity: 0;
     transform: translateY(-10px);
-    transition: opacity 0.3s ease, transform 0.3s ease;
+    transition:
+        opacity 0.3s ease,
+        transform 0.3s ease;
 }
 
 .order-info.expanded,
@@ -480,3 +486,5 @@ body {
 .menu-dropdown a:hover {
     background: #e3f2fd;
 }
+
+/* ============================ */

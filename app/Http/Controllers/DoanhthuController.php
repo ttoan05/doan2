@@ -129,4 +129,6 @@ class KhoController extends Controller
             return back()->with('error', $message);
         }
     }
+
+    
 }

@@ -1,126 +1,143 @@
-// ================== HỘP HỖ TRỢ ==================
-function toggleSupportBox() {
-    const box = document.getElementById("supportBox");
-    box.style.display = box.style.display === "flex" ? "none" : "flex";
-}
+// // ================== HỘP HỖ TRỢ ==================
 
-function sendSupportMessage() {
-    const input = document.getElementById("supportInput");
-    const msg = input.value.trim();
-    if (msg === "") return;
+// // ================== YÊU THÍCH ==================
 
-    const chatBody = document.getElementById("supportBody");
-
-    // tin nhắn user
-    const userMsg = document.createElement("div");
-    userMsg.className = "message user";
-    userMsg.innerText = msg;
-    chatBody.appendChild(userMsg);
-
-    // phản hồi bot giả lập
-    setTimeout(() => {
-        const botMsg = document.createElement("div");
-        botMsg.className = "message bot";
-        botMsg.innerText = "Cảm ơn bạn! Chúng tôi sẽ liên hệ lại sớm.";
-        chatBody.appendChild(botMsg);
-        chatBody.scrollTop = chatBody.scrollHeight;
-    }, 800);
-
-    input.value = "";
-    chatBody.scrollTop = chatBody.scrollHeight;
-}
-
-function handleSupportKey(event) {
-    if (event.key === "Enter") {
-        sendSupportMessage();
-    }
-}
-
-// ================== YÊU THÍCH ==================
 function toggleFavorite(element) {
     element.classList.toggle("active");
     element.textContent = element.classList.contains("active") ? "♥" : "♡";
 }
 
-// ================== QUẢNG CÁO SLIDE ==================
-let currentAd = 0;
-const slides = document.querySelectorAll(".ad-slide");
+document.addEventListener("DOMContentLoaded", function () {
+    const searchInput = document.getElementById("searchInput");
+    const searchSuggest = document.getElementById("searchSuggest");
 
-function showNextAd() {
-    if (slides.length === 0) return;
-    slides[currentAd].classList.remove("active");
-    currentAd = (currentAd + 1) % slides.length;
-    slides[currentAd].classList.add("active");
-}
+    if (searchInput && searchSuggest) {
+        searchInput.addEventListener("input", function () {
+            const keyword = this.value.toLowerCase().trim();
 
-setInterval(showNextAd, 4000); // đổi slide mỗi 4 giây
+            if (keyword === "") {
+                searchSuggest.classList.remove("show");
+                searchSuggest.innerHTML = "";
+                return;
+            }
 
-// ================== GIỎ HÀNG ==================
+            const products = document.querySelectorAll(".product-card h3");
+            let results = [];
+
+            products.forEach((item) => {
+                const name = item.textContent.trim();
+                if (name.toLowerCase().includes(keyword)) {
+                    results.push(name);
+                }
+            });
+
+            if (results.length === 0) {
+                searchSuggest.classList.remove("show");
+                searchSuggest.innerHTML = "";
+                return;
+            }
+
+            let html = "";
+
+            results.slice(0, 7).forEach((item) => {
+                const safeItem = item.replace(/'/g, "\\'");
+                const highlight = item.replace(
+                    new RegExp(keyword, "gi"),
+                    (match) => `<strong>${match}</strong>`,
+                );
+
+                html += `
+                    <div class="suggest-item" onclick="selectSuggestion('${safeItem}')">
+                        🔍 ${highlight}
+                    </div>
+                `;
+            });
+
+            searchSuggest.innerHTML = html;
+            searchSuggest.classList.add("show");
+        });
+    }
+});
 
 function filterProducts(category) {
     const products = document.querySelectorAll(".product-card");
     const normalizedCategory = category.toLowerCase().trim();
 
     products.forEach((product) => {
-        const productCategory = product
-            .getAttribute("data-category")
-            .toLowerCase();
+        const productCategory =
+            product.getAttribute("data-category")?.toLowerCase() || "";
 
-        // Trường hợp hiển thị tất cả
         if (normalizedCategory === "all") {
             product.style.display = "block";
-        }
-        // Trường hợp chọn "áo" -> hiển thị tất cả sản phẩm có chữ "áo" ở đầu
-        else if (productCategory.startsWith(normalizedCategory)) {
-            product.style.display = "block";
-        }
-        // Các trường hợp không khớp -> ẩn
-        else {
-            product.style.display = "none";
-        }
-    });
-}
-
-// 🔍 Hàm tìm kiếm gần đúng theo tên sản phẩm
-function searchProducts() {
-    const input = document
-        .getElementById("searchInput")
-        .value.toLowerCase()
-        .trim();
-    const products = document.querySelectorAll(".product-card");
-
-    products.forEach((product) => {
-        const productName = product
-            .querySelector("h3")
-            .textContent.toLowerCase();
-
-        if (input === "") {
-            product.style.display = "block";
-            return;
-        }
-
-        if (productName.includes(input)) {
+        } else if (productCategory.startsWith(normalizedCategory)) {
             product.style.display = "block";
         } else {
             product.style.display = "none";
         }
     });
+}
 
-    const firstMatch = Array.from(products).find(
-        (p) => p.style.display === "block"
-    );
-    if (firstMatch) {
-        firstMatch.scrollIntoView({ behavior: "smooth", block: "start" });
+function searchProducts() {
+    const inputEl = document.getElementById("searchInput");
+    if (!inputEl) return;
+
+    const input = inputEl.value.toLowerCase().trim();
+    const products = document.querySelectorAll(".product-card");
+
+    let found = false;
+
+    products.forEach((product) => {
+        const h3 = product.querySelector("h3");
+        if (!h3) return;
+
+        const productName = h3.textContent.toLowerCase();
+
+        if (productName.includes(input)) {
+            product.style.display = "block";
+            found = true;
+        } else {
+            product.style.display = "none";
+        }
+    });
+
+    if (found) {
+        const firstMatch = document.querySelector(
+            ".product-card[style*='block']",
+        );
+        if (firstMatch) {
+            firstMatch.scrollIntoView({
+                behavior: "smooth",
+                block: "start",
+            });
+        }
+    } else {
+        alert("Không tìm thấy sản phẩm phù hợp!");
     }
 }
 
-// ================== TRANG CHỦ (trangchu.js) - CẬP NHẬT CHO LOGIN CHECK ==================
-// (Giữ nguyên các hàm khác như toggleSupportBox, showNextAd, filterProducts, searchProducts)
-// Thay thế phần giỏ hàng bằng localStorage, nhưng check login trước khi add/buy
+function selectSuggestion(text) {
+    const searchInput = document.getElementById("searchInput");
+    const searchSuggest = document.getElementById("searchSuggest");
 
-// --- Thêm sản phẩm vào giỏ ---
+    if (!searchInput || !searchSuggest) return;
+
+    searchInput.value = text;
+    searchSuggest.classList.remove("show");
+    searchProducts();
+}
+
+document.addEventListener("click", function (e) {
+    const searchInput = document.getElementById("searchInput");
+    const searchSuggest = document.getElementById("searchSuggest");
+
+    if (!searchInput || !searchSuggest) return;
+
+    if (!searchInput.contains(e.target) && !searchSuggest.contains(e.target)) {
+        searchSuggest.classList.remove("show");
+    }
+});
+
 function addToCart(id, name, price, image) {
-    // ✅ KIỂM TRA ĐĂNG NHẬP TRƯỚC KHI THÊM
     if (!isLoggedIn) {
         const redirectUrl = encodeURIComponent(window.location.href);
         alert("Bạn cần đăng nhập để thêm sản phẩm vào giỏ hàng!");
@@ -139,13 +156,10 @@ function addToCart(id, name, price, image) {
 
     localStorage.setItem("cart", JSON.stringify(cart));
     alert("Đã thêm sản phẩm vào giỏ hàng!");
-
     updateCartCount();
 }
 
-// --- Mua ngay ---
 function buyNow(id, name, price, image) {
-    // ✅ KIỂM TRA ĐĂNG NHẬP TRƯỚC KHI MUA NGAY
     if (!isLoggedIn) {
         const redirectUrl = encodeURIComponent("/thanhtoan");
         alert("Bạn cần đăng nhập để mua sản phẩm!");
@@ -153,18 +167,14 @@ function buyNow(id, name, price, image) {
         return;
     }
 
-    // Lưu sản phẩm tạm cho mua ngay
     localStorage.setItem(
         "checkoutProduct",
-        JSON.stringify({ id, name, price: Number(price), image, quantity: 1 })
+        JSON.stringify({ id, name, price: Number(price), image, quantity: 1 }),
     );
-    localStorage.removeItem("checkoutFromCart"); // Đảm bảo không từ cart
-
-    // Chuyển sang trang thanh toán
+    localStorage.removeItem("checkoutFromCart");
     window.location.href = "/thanhtoan";
 }
 
-// --- Cập nhật số lượng hiển thị trên biểu tượng giỏ hàng ---
 function updateCartCount() {
     const cart = JSON.parse(localStorage.getItem("cart")) || [];
     const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
@@ -172,23 +182,19 @@ function updateCartCount() {
     if (countElement) countElement.textContent = totalItems;
 }
 
-// Khởi tạo count khi load trang
-document.addEventListener("DOMContentLoaded", function () {
-    updateCartCount();
-    // ... các init khác
-});
-//thanh nap ban menu
 function toggleMenu() {
-    let menu = document.getElementById("dropdownMenu");
-    menu.style.display = menu.style.display === "block" ? "none" : "block";
+    const menu = document.getElementById("dropdownMenu");
+    if (!menu) return;
+    menu.classList.toggle("show");
 }
 
-// Ấn ra ngoài để đóng menu
 document.addEventListener("click", function (e) {
     const menu = document.getElementById("dropdownMenu");
     const toggle = document.querySelector(".menu-toggle");
 
+    if (!menu || !toggle) return;
+
     if (!menu.contains(e.target) && !toggle.contains(e.target)) {
-        menu.style.display = "none";
+        menu.classList.remove("show");
     }
 });

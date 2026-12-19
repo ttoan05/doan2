@@ -284,3 +284,64 @@ p[style*="green"] {
         background-color: #d32f2f;
     }
 }
+
+/* Container màu */
+.color-list {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4 cột */
+    gap: 10px;
+    margin-top: 10px;
+}
+
+/* Mỗi item */
+/* .color-item {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: center;
+    border-radius: 8px;
+    background: #f9f9f9;
+} */
+.color-item {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: center;
+    border-radius: 10px;
+    background: #fff;
+    transition: 0.2s;
+}
+
+.color-item:hover {
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.color-actions {
+    margin-top: 5px;
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+}
+
+.btn-edit {
+    background: #f6ad55;
+    color: #000;
+    border: none;
+    padding: 4px 8px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.btn-delete {
+    background: #e53e3e;
+    color: #fff;
+    padding: 4px 8px;
+    border-radius: 5px;
+    text-decoration: none;
+}
+
+/* Ảnh */
+.color-item img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    margin-bottom: 5px;
+}

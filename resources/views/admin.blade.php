@@ -18,6 +18,10 @@
         <a href="{{ url('admin/doanhthu') }}">📊 Quản lý doanh thu</a>
         <a href="{{ url('admin/duyethang') }}" >📦 Duyệt đơn hàng</a>
         <a href="{{ url('admin/khohang') }}" >🏬 Quản lý kho</a>
+        <a href="{{ url('admin/chatadmin') }}" >💬 Chat Messger</a>
+        <a href="{{ url('admin/saleadmin') }}" >🔥 Quản lý Sale</a>
+        
+
 
     </div>
 
@@ -60,6 +64,7 @@
                     <th>Giá</th>
                     <th>Danh mục</th>
                     <th>Phân loại</th>
+                    <th>Màu sắc</th>
                     <th>Hành động</th>
                 </tr>
                 @foreach($sanphams as $sp)
@@ -70,15 +75,85 @@
                     <td>{{ number_format($sp->gia, 0, ',', '.') }} VNĐ</td>
                     <td>{{ $sp->danhmuc }}</td>
                     <td>{{ $sp->phanloai }}</td>
+                    <!-- 👇 MÀU SẮC -->
+                    <td>
+                        <button onclick="toggleColor({{ $sp->id }})">Xem màu</button>
+
+                        <div id="color-box-{{ $sp->id }}" style="display:none; margin-top:10px;">
+
+                            <!-- FORM THÊM / SỬA MÀU -->
+                            <form action="{{ url('admin/mausac/store/'.$sp->id) }}" method="POST">
+                                @csrf
+                                <input type="text" name="ten_mau" placeholder="Tên màu">
+                                <input type="text" name="ma_mau" placeholder="#ff0000">
+                                <input type="text" name="mau_chu" placeholder="Màu chữ (vd: black)">
+                                <input type="text" name="hinhanh" placeholder="Link ảnh">
+                                <input type="number" name="so_luong" placeholder="Số lượng">
+
+                                <button type="submit" class="btn-submit-color">Thêm</button>
+                            </form>
+
+                            <hr>
+
+                            <!-- DANH SÁCH MÀU -->
+                            <div class="color-list">
+                                @foreach($sp->mausac as $mau)
+                                    <div class="color-item">
+
+                                        <!-- ẢNH -->
+                                        <img src="{{ $mau->hinhanh }}">
+
+                                        <!-- PREVIEW MÀU -->
+                                        <div class="color-preview" style="background: {{ $mau->ma_mau }}"></div>
+
+                                        <!-- TÊN MÀU -->
+                                        <div class="color-name" style="color: {{ $mau->mau_chu }}">
+                                            {{ $mau->ten_mau }}
+                                        </div>
+
+                                        <!-- SỐ LƯỢNG -->
+                                        <div class="color-sl">SL: {{ $mau->so_luong }}</div>
+
+                                        <!-- ACTION -->
+                                        <div class="color-actions">
+                                            <button 
+                                                onclick="editColor(
+                                                    {{ $mau->id }},
+                                                    '{{ $mau->ten_mau }}',
+                                                    '{{ $mau->ma_mau }}',
+                                                    '{{ $mau->mau_chu }}',
+                                                    '{{ $mau->hinhanh }}',
+                                                    {{ $mau->so_luong }},
+                                                    {{ $sp->id }}
+                                                )"
+                                                class="btn-edit"
+                                            >
+                                                Sửa
+                                            </button>
+
+                                            <a href="{{ url('admin/mausac/delete/'.$mau->id) }}" class="btn-delete">
+                                                Xóa
+                                            </a>
+                                        </div>
+
+                                    </div>
+                                @endforeach
+                            </div>
+
+                        </div>
+                    </td>
+
+                    <!-- HÀNH ĐỘNG -->
                     <td>
                         <button class="edit-btn" onclick="editProduct({{ $sp->id }}, '{{ $sp->tensanpham }}', {{ $sp->gia }}, '{{ $sp->hinhanh }}', '{{ $sp->danhmuc }}', '{{ $sp->phanloai }}')">Sửa</button>
+
                         <form action="{{ url('admin/sanpham/'.$sp->id) }}" method="POST" style="display:inline;">
                             @csrf
                             @method('DELETE')
-                            <button  type="submit" class="delete-btn"  onclick="return confirm('Xóa sản phẩm này?')">Xóa</button>
+                            <button type="submit" class="delete-btn" onclick="return confirm('Xóa sản phẩm này?')">Xóa</button>
                         </form>
                     </td>
-                </tr>
+                
                 @endforeach
             </table>
         </section>

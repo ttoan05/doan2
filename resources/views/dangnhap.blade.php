@@ -27,6 +27,9 @@
                         required />
                 </div>
 
+               
+                
+
                 <div class="form-group password-container">
                     <label for="password">Mật khẩu</label>
                     <input type="password" id="password" name="password" placeholder="Nhập mật khẩu..." required />

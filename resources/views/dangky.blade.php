@@ -27,7 +27,7 @@
 
                 <div class="form-group">
                     <label for="email">Email</label>
-                    <input type="email" name="email" id="email" required>
+                    <input type="email" name="email" id="email" placeholder="Nhập tài khoản email" required>
                 </div>
 
                 <div class="form-group password-container">

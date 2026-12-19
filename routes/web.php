@@ -10,6 +10,13 @@ use App\Http\Controllers\MemberController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\KhoController;
 use App\Http\Controllers\Admin\DoanhThuController;  // Import đúng
+use App\Http\Controllers\ChatController;
+use App\Http\Controllers\SaleController;
+use App\Http\Controllers\saleadminController;
+use App\Http\Controllers\Controller;
+use App\Http\Controllers\ThanhToanController;
+use App\Http\Controllers\VnpayController;
+use App\Models\Sanpham;
 
 /*
 |--------------------------------------------------------------------------
@@ -50,9 +57,12 @@ Route::prefix('admin')->middleware(['admin.auth'])->group(function () {
 | THANH TOÁN & LỊCH SỬ ĐƠN HÀNG
 |--------------------------------------------------------------------------
 */
+Route::post('/thanhtoan', [OrderController::class, 'store']);
 Route::post('/thanhtoan', [OrderController::class, 'store'])->name('thanhtoan.store');
-Route::get('/lichsu', [OrderController::class, 'historyPage'])->name('lichsu');
-Route::get('/api/lichsu', [OrderController::class, 'history'])->name('api.lichsu');
+
+
+//Route::get('/lichsu', [OrderController::class, 'historyPage'])->name('lichsu');
+//Route::get('/api/lichsu', [OrderController::class, 'history'])->name('api.lichsu');
 
 /*
 |--------------------------------------------------------------------------
@@ -84,6 +94,8 @@ Route::get('admin/duyethang', [AdminController::class, 'listPending'])->name('ad
 //  Xác nhận DUYỆT đơn hàng (admin)
 Route::post('admin/duyet/{id}', [AdminController::class, 'approveOrder'])->name('admin.duyet');
 
+Route::post('admin/duyet/{id}', [OrderController::class, 'approveOrder']);
+
 // Trang chi tiết sản phẩm mới đc caap nhật
 Route::get('/sanpham/{id}', [SanphamController::class, 'show'])->name('sanpham.chitietsp');
 
@@ -92,6 +104,9 @@ Route::get('/sanpham/{id}', [SanphamController::class, 'show'])->name('sanpham.c
 //Route::get('/damuahang', [OrderController::class, 'historyPage'])->name('orders.history');
 
 Route::get('/damuahang', [OrderController::class, 'damuahang']);
+
+Route::get('/admin/order-detail/{id}', [OrderController::class, 'getOrderDetail']);
+
 
 
 //kho hàng bên admin
@@ -112,3 +127,56 @@ Route::prefix('admin')->middleware('admin')->group(function () {  // Giả sử 
     
     Route::get('/doanhthu', [OrderController::class, 'doanhThu']);
 });
+
+
+
+
+// ---------------------------chat box----------------------------
+
+
+Route::get('/admin/chatadmin', function () {
+    return view('chatadmin');
+});
+
+// USER
+Route::post('/chat/send',[ChatController::class,'send']);
+Route::get('/chat/messages',[ChatController::class,'getUserMessages']);
+
+// ADMIN
+Route::get('/admin/chatadmin', fn()=> view('chatadmin'));
+Route::get('/admin/chatadmin/sessions',[ChatController::class,'getChatSessions']);
+Route::get('/admin/chatadmin/messages/{id}',[ChatController::class,'getAdminMessages']);
+Route::post('/admin/chatadmin/reply',[ChatController::class,'adminReply']);
+
+
+//---------------------------Gợi ý sản phẩm---------------------------
+Route::get('/sanpham/{id}', [SanPhamController::class, 'chitiet']);
+Route::get('/goi-y/{id}', [SanphamController::class, 'goiY']);
+
+
+// USER
+Route::get('/sale', [SaleController::class, 'sale']);
+
+// ADMIN SALE
+Route::get('admin/saleadmin', [SaleAdminController::class, 'index']);
+Route::post('admin/saleadmin/store', [SaleAdminController::class, 'store']);
+
+Route::get('admin/saleadmin/edit/{id}', [SaleAdminController::class, 'edit']);
+Route::post('admin/saleadmin/update/{id}', [SaleAdminController::class, 'update']);
+Route::post('admin/saleadmin/delete/{id}', [SaleAdminController::class, 'delete']);
+
+
+
+//========================= mai làm lại   ========================
+
+
+Route::post('/checkout', [CheckoutController::class, 'checkout']);
+
+Route::get('/momo_payment', [Controller::class, 'momo_payment']);
+
+
+//admin màu
+
+Route::post('/admin/mausac/store/{id}', [SanphamController::class, 'storeMau']);
+Route::get('/admin/mausac/delete/{id}', [SanphamController::class, 'deleteMau']);
+Route::put('/admin/mausac/update/{id}', [SanphamController::class, 'updateMau']);

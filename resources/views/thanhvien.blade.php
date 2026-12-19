@@ -15,6 +15,9 @@
       <a href="{{ url('admin/doanhthu') }}">📊 Quản lý doanh thu</a>
       <a href="{{ url('admin/duyethang') }}">📦 Duyệt đơn hàng</a>
       <a href="{{ url('admin/khohang') }}" >🏬 Quản lý kho</a>
+      <a href="{{ url('admin/chatadmin') }}" >💬 Chat Messger</a>
+      <a href="{{ url('admin/saleadmin') }}" >🔥 Quản lý Sale</a>
+
 
   </div>
 
@@ -26,7 +29,7 @@
               <a href="{{ url('dangxuat') }}">Đăng xuất</a>
           </div>
       </header>
-
+      
 
       {{-- Hiểm thị thông báo xóa thành viên thành công liên kết với bên MemberController --}}
       @if(session('success'))

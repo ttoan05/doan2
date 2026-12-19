@@ -16,4 +16,5 @@ class taikhoan extends Model
         'email',
         'role'
     ];
+    
 }

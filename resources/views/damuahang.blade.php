@@ -90,10 +90,13 @@
                         <div class="products-section" id="{{ $productsId }}">
                             @foreach($order->items as $item)
                                 <div class="product-item">
-                                   <img src="{{ $item->image ? asset('storage/' . $item->image) : asset('images/default.jpg') }}" alt="{{ $item->name }}">
+                                   <img 
+                                        src="{{ !empty($item->product->hinhanh) ? $item->product->hinhanh : asset('images/default.jpg') }}" 
+                                        alt="{{ $item->product->tensanpham ?? $item->name }}"
+                                    >
 
                                     <div class="product-detail">
-                                        <div class="product-name">{{ $item->product->name ?? $item->name }}</div>
+                                        <div class="product-name">{{ $item->product->tensanpham ?? $item->name }}</div>
                                         <div class="product-meta">
                                             Số lượng: {{ $item->quantity }} | 
                                             @if($item->size) Size: {{ $item->size }} | @endif
@@ -114,6 +117,7 @@
                         </div>
                     </div>
                 @endforeach
+                
             @else
                 <!-- Không có đơn hàng -->
                 <div class="no-orders" id="no-orders">

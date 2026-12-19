@@ -14,10 +14,12 @@
   <div class="sidebar">
       <h2>Shop Quần Áo</h2>
       <a href="{{ url('/admin') }}">🧾 Quản lý sản phẩm</a>
-      <a href="{{ url('/thanhvien') }}">👥 Quản lý thành viên</a>
+      <a href="{{ url('admin/thanhvien') }}">👥 Quản lý thành viên</a>
       <a href="{{ url('admin/doanhthu') }}">📊 Quản lý doanh thu</a>
       <a href="{{ url('admin/duyethang') }}">📦 Duyệt đơn hàng</a>
       <a href="{{ url('admin/khohang') }}" class="active">🏬 Quản lý kho</a>
+      <a href="{{ url('admin/chatadmin') }}" >💬 Chat Messger</a>
+      <a href="{{ url('admin/saleadmin') }}" >🔥 Quản lý Sale</a>
   </div>
 
   <main>

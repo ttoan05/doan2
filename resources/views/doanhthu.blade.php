@@ -20,6 +20,8 @@
         <a href="{{ url('admin/doanhthu') }}" class="active">📊 Quản lý doanh thu</a>
         <a href="{{ url('admin/duyethang') }}">📦 Duyệt đơn hàng</a>
         <a href="{{ url('admin/khohang') }}" >🏬 Quản lý kho</a>
+        <a href="{{ url('admin/chatadmin') }}" ><i>💬</i> Chat Messger</a>
+        <a href="{{ url('admin/saleadmin') }}" >🔥 Quản lý Sale</a>
     </aside>
 
     <!-- MAIN CONTENT -->
@@ -77,6 +79,73 @@
             </div>
         </section>
 
+        <!-- BIỂU ĐỒ -->
+        <section class="card" style="margin-top: 30px;">
+           <!-- <h2 class="section-title">📊 Biểu đồ doanh thu</h2> --> 
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                
+                <!-- BIỂU ĐỒ ĐƯỜNG -->
+                <div>
+                    <h3 style="margin-bottom:10px;">Doanh thu trong tháng</h3>
+                    <canvas id="lineChart"></canvas>
+                </div>
+
+                <!-- BIỂU ĐỒ CỘT -->
+                <div>
+                    <h3 style="margin-bottom:10px;">Doanh thu theo tháng</h3>
+                    <canvas id="barChart"></canvas>
+                </div>
+
+            </div>
+        </section>
+        <script>
+            window.chartData = {
+                ngayLabels: {!! json_encode($doanhthu_theo_ngay->pluck('ngay')) !!},
+                ngayData: {!! json_encode($doanhthu_theo_ngay->pluck('doanhthu')) !!},
+
+                thangLabels: {!! json_encode($doanhthu_theo_thang->pluck('thang')->map(fn($t) => 'Tháng ' . $t)) !!},
+                thangData: {!! json_encode($doanhthu_theo_thang->pluck('doanhthu')) !!}
+            };
+        </script>
+
+        <!-- PHẦN CHI TIẾT SẢN PHẨM ĐÃ BÁN -->
+        {{-- <section class="card" style="margin-top: 30px;">
+            <h2 class="section-title">📦 Chi tiết sản phẩm đã bán</h2>
+
+            <table class="detail-table">
+                <thead>
+                    <tr>
+                        <th>Tên sản phẩm</th>
+                        <th>Số lượng</th>
+                        <th>Giá (VNĐ)</th>
+                        <th>Thành tiền</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @forelse($chitiet_sanpham as $sp)
+                        <tr class="product-row" data-id="{{ $sp->order_id }}">
+                            <td>{{ $sp->tensanpham }}</td>
+                            <td>{{ $sp->quantity }}</td>
+                            <td>{{ number_format($sp->price, 0, ',', '.') }}</td>
+                            <td>{{ number_format($sp->subtotal, 0, ',', '.') }}</td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="4" style="text-align:center; padding: 10px;">
+                                Không có sản phẩm nào được bán.
+                            </td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+
+            <div class="pagination-container">
+                {{ $chitiet_sanpham->links('pagination::bootstrap-4') }}
+            </div>
+        </section> --}}
+
         <!-- PHẦN CHI TIẾT SẢN PHẨM ĐÃ BÁN -->
         <section class="card" style="margin-top: 30px;">
             <h2 class="section-title">📦 Chi tiết sản phẩm đã bán</h2>
@@ -93,7 +162,7 @@
 
                 <tbody>
                     @forelse($chitiet_sanpham as $sp)
-                        <tr>
+                        <tr class="product-row" data-id="{{ $sp->order_id }}">
                             <td>{{ $sp->tensanpham }}</td>
                             <td>{{ $sp->quantity }}</td>
                             <td>{{ number_format($sp->price, 0, ',', '.') }}</td>
@@ -114,7 +183,29 @@
             </div>
         </section>
 
+        <!-- Template chi tiết đơn hàng -->
+        <template id="order-detail-template">
+            <tr class="detail-row">
+                <td colspan="4">
+                    <div class="order-box">
+                        <div class="order-info">
+                            <p><b>👤 Người nhận:</b> <span class="js-buyer"></span></p>
+                            <p><b>📞 Điện thoại:</b> <span class="js-phone"></span></p>
+                            <p><b>📍 Địa chỉ:</b> <span class="js-address"></span></p>
+                            <p><b>💳 Thanh toán:</b> <span class="js-payment"></span></p>
+                        </div>
+
+                        <div class="order-items js-items"></div>
+                    </div>
+                </td>
+            </tr>
+        </template>
+
     </main>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="{{asset('resources/js/doanhthu.js')}}"></script>
 </body>
 
 </html>

@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 use App\Models\taikhoan;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Hash;
-
+use Illuminate\Support\Facades\Auth;
 
 
 class AuthController extends Controller
@@ -69,4 +69,7 @@ class AuthController extends Controller
         session()->forget('user');
         return redirect('/dangnhap')->with('success', 'Đăng xuất thành công!');
     }
+
+
+    
 }
